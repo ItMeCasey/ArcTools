@@ -218,6 +218,9 @@ public final class ToolTour {
                 ArcDrillItem.setEnergy(pack, Integer.MAX_VALUE);
                 inventory.setItem(8, pack);
                 int slot = 18;
+                for (String part : ModContent.PARTS) {
+                    inventory.setItem(slot++, new ItemStack(ModContent.items().get(part), 16));
+                }
                 for (String chip : ModContent.CHIPS.keySet()) {
                     inventory.setItem(slot++, new ItemStack(ModContent.items().get(chip + "_upgrade"), ModContent.CHIPS.get(chip)));
                 }
