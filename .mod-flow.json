@@ -1,6 +1,7 @@
 {
-  "stage": "created",
+  "stage": "tested",
   "id": "arctools",
   "name": "Arc Tools",
-  "repo": "ItMeCasey/ArcTools"
+  "repo": "ItMeCasey/ArcTools",
+  "tested_commit": "e39b3b6fa567d7a88a89159e9cfc6888b97f52c7"
 }
