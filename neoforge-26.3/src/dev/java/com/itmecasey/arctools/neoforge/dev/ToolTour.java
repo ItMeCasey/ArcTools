@@ -3,6 +3,7 @@ package com.itmecasey.arctools.neoforge.dev;
 import com.itmecasey.arcdriller.item.ArcDrillItem;
 import com.itmecasey.arcdriller.item.ArcTool;
 import com.itmecasey.arctools.Kind;
+import com.itmecasey.arctools.Lanterns;
 import com.itmecasey.arctools.Menus;
 import com.itmecasey.arctools.ModContent;
 import com.itmecasey.arctools.menu.ToolSettingsMenu;
@@ -250,7 +251,93 @@ public final class ToolTour {
         });
     }
 
+    private static boolean walking;
+    private static int walked;
+    private static long frames;
+    private static long since;
+    private static long lastFrame;
+    private static final java.util.List<Long> TIMES = new java.util.ArrayList<>();
+
+    /** One phase of the benchmark: set it up, let it settle, then count real frames for ten seconds. */
+    private static void phase(String name, int lantern, boolean glow, boolean lights, boolean walk) {
+        phase(name, lantern < 0 ? null : Kind.LANTERN, true, lantern, glow, lights, walk);
+    }
+
+    private static void phase(String name, Kind held, boolean full, int lantern, boolean glow, boolean lights, boolean walk) {
+        then(5, () -> {
+            walking = false;
+            onServer(player -> {
+                player.getInventory().clearContent();
+                Lanterns.clear();
+            });
+        });
+        then(30, () -> {
+            Lanterns.benchLights = lights;
+            command("tp @s 0.5 " + g + " 0.5 0 12");
+            onServer(player -> {
+                if (held != null) {
+                    ItemStack stack = make(player, held, full);
+                    stack.set(ModContent.SETTINGS, Map.of("on", Math.max(0, lantern), "glow", glow ? 1 : 0));
+                    player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+                }
+            });
+            walked = 0;
+            walking = walk;
+        });
+        then(160, () -> {
+            frames = 0;
+            TIMES.clear();
+            since = lastFrame = System.nanoTime();
+        });
+        then(200, () -> {
+            double seconds = (System.nanoTime() - since) / 1e9;
+            java.util.List<Long> sorted = new java.util.ArrayList<>(TIMES);
+            java.util.Collections.sort(sorted);
+            double p99 = sorted.isEmpty() ? 0 : sorted.get(sorted.size() * 99 / 100) / 1e6;
+            System.out.printf("ARCTOOLS-SHOTS bench %-28s fps %6.0f   p99 frame %6.1f ms%n", name, frames / seconds, p99);
+        });
+    }
+
+    private static void benchPlan() {
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.client.event.RenderFrameEvent.Post.class, event -> {
+            long now = System.nanoTime();
+            TIMES.add(now - lastFrame);
+            lastFrame = now;
+            frames++;
+        });
+        BarelyCoreClient.tick(minecraft -> {
+            if (walking && minecraft.player != null) {
+                // back and forth over 24 blocks at sprinting speed
+                int t = walked++ % 160;
+                double z = 0.5 + 0.3 * (t < 80 ? t : 160 - t);
+                minecraft.player.setPos(0.5, g, z);
+            }
+        });
+        then(1, () -> {
+            Minecraft.getInstance().options.framerateLimit().set(260);
+            Minecraft.getInstance().options.enableVsync().set(false);
+            Minecraft.getInstance().options.inactivityFpsLimit().set(net.minecraft.client.InactivityFpsLimit.MINIMIZED);
+            command("time set midnight");
+            command("gamerule doDaylightCycle false");
+            command("fill -4 " + g + " 20 4 " + (g + 6) + " 20 minecraft:stone_bricks");
+        });
+        phase("empty hand", -1, true, true, false);
+        phase("lantern off", 0, true, true, false);
+        phase("lantern on (default)", 1, false, true, false);
+        phase("lantern on, glow switched on", 1, true, true, false);
+        phase("walk, empty hand", -1, true, true, true);
+        phase("walk, lantern on (default)", 1, false, true, true);
+        then(10, () -> {
+            System.out.println("ARCTOOLS-SHOTS done");
+            Minecraft.getInstance().stop();
+        });
+    }
+
     private static void plan() {
+        if (System.getenv("ARCTOOLS_BENCH") != null) {
+            benchPlan();
+            return;
+        }
         if (PLAY) {
             playPlan();
             return;
@@ -351,7 +438,7 @@ public final class ToolTour {
         shot(80, "night_dark");
         then(5, () -> onServer(player -> {
             ItemStack lantern = make(player, Kind.LANTERN, true);
-            lantern.set(ModContent.SETTINGS, Map.of("on", 1));
+            lantern.set(ModContent.SETTINGS, Map.of("on", 1, "glow", 1));
             player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.OFFHAND, lantern);
         }));
         shot(100, "night_lantern");

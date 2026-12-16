@@ -40,6 +40,8 @@ public final class Lanterns {
     }
 
     private static final Map<UUID, Lit> LIT = new HashMap<>();
+    /** Switched off by the dev benchmark to measure the lights and the glow apart. */
+    public static volatile boolean benchLights = true;
 
     private Lanterns() {
     }
@@ -121,7 +123,13 @@ public final class Lanterns {
             ToolScriptEvents.fire("lantern", player.getName().getString(), 1);
         }
         lit.stack = stack;
-        if (lit.glow == null || lit.color != color || lit.radius != radius) {
+        // the glow is off unless chosen: while it is on screen Arc Effects costs most of the frame rate
+        if (Gear.setting(stack, "glow", 0) == 0) {
+            if (lit.glow != null) {
+                ArcEffects.stop(level, player.position(), lit.glow);
+                lit.glow = null;
+            }
+        } else if (lit.glow == null || lit.color != color || lit.radius != radius) {
             if (lit.glow != null) {
                 ArcEffects.stop(level, player.position(), lit.glow);
             }
@@ -132,7 +140,7 @@ public final class Lanterns {
             lit.glow = ArcEffects.beam("straight", "motes").color(color).intensity(0.8F).width(0.01F).light(radius).silent()
                     .from(at).to(at).life(0).play(level);
         }
-        place(lit, player, ToolRules.lightReach(Gear.fitted(stack)), Gear.lightLevel(stack));
+        if (benchLights) place(lit, player, ToolRules.lightReach(Gear.fitted(stack)), Gear.lightLevel(stack));
         if (++lit.ticks % 20 == 0) {
             Gear.spend(player, stack);
         }

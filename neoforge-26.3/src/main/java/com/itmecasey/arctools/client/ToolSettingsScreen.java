@@ -77,6 +77,8 @@ public class ToolSettingsScreen extends CoreContainerScreen<ToolSettingsMenu> {
         if (kind == Kind.LANTERN) {
             addRenderableWidget(new SlideSwitch(panelLeft() + LABEL, y, () -> Gear.lit(tool()), () -> send("on", 0), name("on")));
             y += 17;
+            addRenderableWidget(new SlideSwitch(panelLeft() + LABEL, y, () -> Gear.setting(tool(), "glow", 0) != 0, () -> send("glow", 0), name("glow")));
+            y += 17;
         }
         y = slider(y, "volume", 0, 100, () -> Math.round(Gear.volume(tool()) * 100));
         Map<String, Integer> fitted = Gear.fitted(tool());

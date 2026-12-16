@@ -283,7 +283,7 @@ NAMES = {
     "harvest_upgrade": "Harvest Upgrade", "magnet_upgrade": "Magnet Upgrade",
 }
 GUI = {
-    "settings": "Tool Settings", "color": "Color", "color.default": "Default", "safe": "Safe Mining", "on": "Light", "volume": "Volume",
+    "settings": "Tool Settings", "color": "Color", "color.default": "Default", "safe": "Safe Mining", "on": "Light", "glow": "Plasma Glow", "volume": "Volume",
     "width": "Width", "height": "Height", "depth": "Depth", "vein": "Vein", "timber": "Timber", "light": "Brightness", "filter": "Filter",
     "filter.0": "Off", "filter.1": "Void", "filter.2": "Keep",
 }

@@ -23,7 +23,7 @@ public class ToolSettingsMenu extends AbstractContainerMenu {
      * The settings, in button order. "safe" and "on" flip, "filter" cycles, the {@code item} entries set a place of the
      * filter list (0 for the carried item, or an item's number plus one), and the rest are set to the value sent.
      */
-    public static final List<String> SETTINGS = List.of("safe", "on", "filter", "volume", "color", "width", "height", "depth",
+    public static final List<String> SETTINGS = List.of("safe", "on", "glow", "filter", "volume", "color", "width", "height", "depth",
             "vein", "timber", "light", "item0", "item1", "item2", "item3", "item4", "item5", "item6", "item7", "item8");
     /** The color value that goes back to the tool's own color. */
     public static final int OWN_COLOR = 1 << 24;
@@ -81,6 +81,7 @@ public class ToolSettingsMenu extends AbstractContainerMenu {
         switch (setting) {
             case "safe" -> next.put(setting, Gear.safe(held) ? 0 : 1);
             case "on" -> next.put(setting, Gear.lit(held) ? 0 : 1);
+            case "glow" -> next.put(setting, 1 - Gear.setting(held, setting, 0));
             case "filter" -> next.put(setting, (Gear.setting(held, setting, 0) + 1) % 3);
             case "color" -> {
                 if (value >= OWN_COLOR) {

@@ -31,6 +31,9 @@ def launcher(*args):
 # "python client_tour.py jei" (or rei) pictures the recipe viewer instead of running the tour
 VIEWER = sys.argv[1] if len(sys.argv) > 1 else ""
 extra = f'set "ARCTOOLS_VIEWER={VIEWER}"&& ' if VIEWER else ""
+# "python client_tour.py bench" measures the lantern's frame cost instead
+if VIEWER == "bench":
+    extra, VIEWER = 'set "ARCTOOLS_BENCH=1"&& ', ""
 mods = f" -PdevMods={VIEWER}" if VIEWER else ""
 if VIEWER == "bei":
     mods = f' "-PbeiJar={os.environ["ARCTOOLS_BEI_JAR"]}"'

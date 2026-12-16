@@ -9,7 +9,6 @@ public final class ToolRules {
     private static final int[] GRAPPLE_RANGE = {24, 32, 40, 48, 56, 72};
     private static final double[] GRAPPLE_PULL = {0.9, 1.05, 1.2, 1.4, 1.6, 1.9};
     private static final int[] LIGHT_REACH = {12, 15, 18, 21, 24, 28};
-    // small on purpose: Arc Effects draws the glow on every block face in the radius, every frame
     private static final int[] GLOW_RADIUS = {4, 4, 5, 5, 5, 6};
     private static final double[] SPEED_TIME = {1.0, 0.8, 0.65, 0.5, 0.4, 0.3};
 

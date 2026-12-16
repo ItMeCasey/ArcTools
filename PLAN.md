@@ -21,7 +21,7 @@ All seven are Arc Driller `ArcTool`s: chips are fitted on its Assembly Table, FE
 | Arc Hoe | Hoe; tills an area; with Harvest, use on a grown crop harvests the area and replants | Speed, Capacity, Efficiency, Fortune, Width, Height, Silk Touch, **Harvest** (1), **Magnet** |
 | Arc Grappling Hook | Works like a vanilla fishing rod (Casey): use casts the hook, use again reels. Hooked in a block it pulls you there; hooked on a mob or item it pulls that to you | Speed, Range, Capacity, Efficiency |
 | Arc Fishing Rod | Vanilla fishing with a cyan plasma line | Speed (Lure), Fortune (Luck of the Sea), Capacity, Efficiency, Auto-smelt (cooked catch) |
-| Arc Lantern | Use switches it on and off. While on, in either hand or the Kitted lantern slot: invisible full-strength light blocks on a grid around the player (12 to 28 blocks with Range) plus a small cyan Arc Effects glow | Range, Capacity, Efficiency |
+| Arc Lantern | Use switches it on and off. While on, in either hand or the Kitted lantern slot: invisible full-strength light blocks on a grid around the player (12 to 28 blocks with Range) plus an optional cyan Arc Effects glow (off by default: it costs most of the frame rate while drawn) | Range, Capacity, Efficiency |
 
 Numbers are in `common/.../ToolRules.java`; chip tiers shared with the drill use Arc Driller's `Upgrades`.
 
