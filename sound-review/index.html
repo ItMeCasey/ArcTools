@@ -1,0 +1,43 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Arc Tools sounds</title>
+<style>
+body{background:#15161a;color:#e8e6e0;font:16px system-ui;max-width:640px;margin:32px auto;padding:0 16px}
+h1{font-size:20px} h2{font-size:15px;color:#ffb62e;margin:28px 0 8px}
+.take{display:flex;align-items:center;gap:12px;padding:8px 10px;border:1px solid #2e3038;border-radius:6px;margin-top:6px}
+.take.on{border-color:#ffb62e;background:#241d0d}
+.take span{flex:1}
+button{background:#2e3038;color:inherit;border:0;border-radius:5px;padding:7px 16px;cursor:pointer}
+button:hover{background:#3b3e49} .on .use{background:#ffb62e;color:#15161a}
+</style>
+<h1>Arc Tools sounds</h1>
+<div id="list"></div>
+<script>
+const audio = new Audio();
+function el(tag, text, parent, cls) {
+  const e = document.createElement(tag);
+  if (text) e.textContent = text;
+  if (cls) e.className = cls;
+  parent.appendChild(e);
+  return e;
+}
+function draw(state) {
+  const list = document.getElementById('list');
+  list.textContent = '';
+  for (const s of state) {
+    el('h2', s.label, list);
+    for (const take of ['placeholder', ...s.takes]) {
+      const on = s.chosen === take, n = take === 'placeholder' ? '0' : take.match(/__(\d+)/)[1];
+      const row = el('div', '', list, 'take' + (on ? ' on' : ''));
+      if (n !== '0') el('button', '▶', row).onclick = () => { audio.src = 'takes/' + take; audio.play(); };
+      el('span', n === '0' ? 'Placeholder (what it plays now)' : 'New take ' + n, row);
+      el('button', on ? 'Chosen' : 'Use this', row, 'use').onclick = async () => {
+        const r = await fetch('/choose', {method: 'POST', headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({sound: s.id, take})});
+        if (r.ok) draw(await r.json());
+      };
+    }
+  }
+}
+fetch('/state').then(r => r.json()).then(draw);
+</script>

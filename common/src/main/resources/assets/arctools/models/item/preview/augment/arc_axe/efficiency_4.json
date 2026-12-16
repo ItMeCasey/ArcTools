@@ -1,0 +1,22 @@
+{
+  "parent": "arctools:item/augment/arc_axe/efficiency_4",
+  "display": {
+    "gui": {
+      "rotation": [
+        -18.4,
+        -11.4,
+        -93.8
+      ],
+      "translation": [
+        2.1,
+        4.68,
+        0
+      ],
+      "scale": [
+        1.479,
+        1.479,
+        1.479
+      ]
+    }
+  }
+}

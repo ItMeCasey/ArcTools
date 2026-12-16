@@ -1,0 +1,26 @@
+{
+  "type": "arcdriller:assembly",
+  "category": "upgrade",
+  "ingredients": [
+    {
+      "ingredient": "arcdriller:control_board",
+      "count": 1
+    },
+    {
+      "ingredient": "minecraft:redstone",
+      "count": 4
+    },
+    {
+      "ingredient": "arcdriller:singularity_lens",
+      "count": 1
+    },
+    {
+      "ingredient": "minecraft:hay_block",
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "arctools:harvest_upgrade",
+    "count": 1
+  }
+}

@@ -58,11 +58,32 @@ repositories {
             credentials { username = imcUser; password = imcPass }
             content { includeGroup 'com.itmecasey' }
         }
+        maven {
+            url = 'https://itmecasey.com/maven'
+            credentials { username = imcUser; password = imcPass }
+            content { includeGroup 'curse.maven'; includeGroup 'me.shedaniel.cloth' }
+        }
     }
 }
 
 dependencies {
     implementation "com.itmecasey:barelycore:${minecraft_version}-neoforge-${barelycore_version}"
+    implementation "com.itmecasey:arcdriller:${minecraft_version}-neoforge-${arcdriller_version}"
+    implementation "com.itmecasey:arceffects:${minecraft_version}-neoforge-${arceffects_version}"
+    // Kitted is optional: compiled against, never required
+    compileOnly "com.itmecasey:kitted-api:${minecraft_version}-neoforge-${kitted_version}"
+    def devMods = (project.findProperty('devMods') ?: '').toString().split(',')
+    if (devMods.contains('jei')) runtimeOnly 'curse.maven:jei-238222:9453343'
+    if (devMods.contains('rei')) {
+        runtimeOnly 'curse.maven:roughly-enough-items-310111:9090699'
+        runtimeOnly 'curse.maven:architectury-api-419699:9111315'
+        runtimeOnly 'me.shedaniel.cloth:basic-math:0.6.1'
+        runtimeOnly 'me.shedaniel.cloth:cloth-config-neoforge:26.3.159'
+    }
+    // other optional mods in a dev run, from a jar: -PmodjsJar=<path> -PkittedJar=<path>
+    if (project.hasProperty('modjsJar')) runtimeOnly files(project.property('modjsJar'))
+    if (project.hasProperty('kittedJar')) runtimeOnly files(project.property('kittedJar'))
+    if (project.hasProperty('beiJar')) runtimeOnly files(project.property('beiJar'))
     testImplementation platform('org.junit:junit-bom:5.11.4')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'

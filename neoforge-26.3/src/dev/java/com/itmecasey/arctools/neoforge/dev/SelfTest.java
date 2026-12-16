@@ -1,18 +1,71 @@
 package com.itmecasey.arctools.neoforge.dev;
 
-import com.itmecasey.arctools.ModInfo;
+import com.itmecasey.arcdriller.Augments;
+import com.itmecasey.arcdriller.item.ArcDrillItem;
+import com.itmecasey.arcdriller.item.ArcTool;
+import com.itmecasey.arcdriller.menu.AssemblyTableMenu;
+import com.itmecasey.arctools.Gear;
+import com.itmecasey.arctools.Grapple;
+import com.itmecasey.arctools.Kind;
+import com.itmecasey.arctools.Lanterns;
+import com.itmecasey.arctools.ModContent;
+import com.itmecasey.arctools.ScriptReads;
+import com.itmecasey.arctools.menu.ToolSettingsMenu;
 import com.itmecasey.barelycore.api.event.BarelyCoreEvents;
+import java.util.Map;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CropBlock;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 
-/** Headless self test: runs on a real server at startup, prints SELFTEST lines and stops the server. Add a check per feature. */
+/** Headless check of all seven tools on a real server, run once at start. Ends with {@code SELFTEST DONE failures=N} and stops the server. */
 public final class SelfTest {
     private static int failures;
+    private static ServerLevel level;
+    private static ServerPlayer player;
+    private static final BlockPos AT = new BlockPos(8, 120, 8);
 
     private SelfTest() {
     }
 
     public static void install() {
-        BarelyCoreEvents.serverStarted(SelfTest::run);
+        int[] ticks = {0};
+        BarelyCoreEvents.serverStarted(server -> server.overworld().setChunkForced(AT.getX() >> 4, AT.getZ() >> 4, true));
+        // a few seconds in, when the forced chunk's entities are loaded
+        BarelyCoreEvents.serverTick(server -> {
+            if (++ticks[0] != 100) {
+                return;
+            }
+            failures = 0;
+            try {
+                run(server);
+            } catch (Throwable t) {
+                t.printStackTrace();
+                check("self test threw " + t, false);
+            }
+            server.overworld().setChunkForced(AT.getX() >> 4, AT.getZ() >> 4, false);
+            System.out.println("SELFTEST DONE failures=" + failures);
+            server.halt(false);
+        });
     }
 
     private static void check(String name, boolean ok) {
@@ -22,15 +75,407 @@ public final class SelfTest {
         System.out.println("SELFTEST " + (ok ? "PASS " : "FAIL ") + name);
     }
 
-    private static void run(MinecraftServer server) {
-        failures = 0;
-        try {
-            check("server started with " + ModInfo.ID + " loaded", server.overworld() != null);
-        } catch (Throwable t) {
-            t.printStackTrace();
-            check("self test threw " + t, false);
+    private static ItemStack make(Kind kind, Map<String, Integer> chips) {
+        ItemStack stack = new ItemStack(ModContent.item(kind));
+        ((ArcTool) stack.getItem()).applyAugments(stack, chips, level.registryAccess());
+        ArcDrillItem.setEnergy(stack, Integer.MAX_VALUE);
+        player.getInventory().clearContent();
+        player.getInventory().setSelectedSlot(0);
+        player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+        return player.getMainHandItem();
+    }
+
+    private static void set(BlockPos pos, Block block) {
+        level.setBlock(pos, block.defaultBlockState(), Block.UPDATE_ALL);
+    }
+
+    private static boolean air(BlockPos pos) {
+        return level.getBlockState(pos).isAir();
+    }
+
+    /** Stands the player three blocks north of a block, looking south at it. */
+    private static void face(BlockPos pos) {
+        player.snapTo(pos.getX() + 0.5, pos.getY() + 0.5 - player.getEyeHeight(), pos.getZ() - 2.5, 0.0F, 0.0F);
+    }
+
+    private static int lying(Item item) {
+        int n = 0;
+        for (ItemEntity e : level.getEntitiesOfClass(ItemEntity.class, new AABB(AT).inflate(12))) {
+            if (e.getItem().is(item)) {
+                n += e.getItem().getCount();
+            }
         }
-        System.out.println("SELFTEST DONE failures=" + failures);
-        server.halt(false);
+        return n;
+    }
+
+    private static void sweep() {
+        level.getEntitiesOfClass(ItemEntity.class, new AABB(AT).inflate(24)).forEach(ItemEntity::discard);
+        for (BlockPos p : BlockPos.betweenClosed(AT.offset(-6, -3, -6), AT.offset(6, 10, 6))) {
+            level.setBlock(p, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+        }
+    }
+
+    private static void run(MinecraftServer server) {
+        level = server.overworld();
+        level.getChunk(AT);
+        var profile = new com.mojang.authlib.GameProfile(java.util.UUID.nameUUIDFromBytes("arctools-selftest".getBytes()), "ArcToolsTest");
+        player = new ServerPlayer(server, level, profile, net.minecraft.server.level.ClientInformation.createDefault());
+        var wire = new net.minecraft.network.Connection(net.minecraft.network.protocol.PacketFlow.SERVERBOUND);
+        try {
+            // other mods ask a player's connection which packets it takes, so it needs a channel to ask
+            var field = net.minecraft.network.Connection.class.getDeclaredField("channel");
+            field.setAccessible(true);
+            field.set(wire, new io.netty.channel.embedded.EmbeddedChannel());
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException(e);
+        }
+        player.connection = new net.minecraft.server.network.ServerGamePacketListenerImpl(server, wire, player,
+                net.minecraft.server.network.CommonListenerCookie.createInitial(profile, false));
+        player.gameMode.changeGameModeForPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+
+        registry(server);
+        sweep();
+        power();
+        sweep();
+        pickaxe();
+        sweep();
+        axe();
+        sweep();
+        shovel();
+        sweep();
+        hoe();
+        sweep();
+        grapple();
+        sweep();
+        rod();
+        sweep();
+        lantern();
+        sweep();
+        settings();
+        integrations(server);
+    }
+
+    /** Kitted and ModJS, when the run has them (-PkittedJar, -PmodjsJar). By reflection: neither is on the classpath otherwise. */
+    private static void integrations(MinecraftServer server) {
+        if (com.itmecasey.barelycore.api.compat.BarelyCoreMods.isLoaded("kitted")) {
+            try {
+                Object inventory = Class.forName("com.itmecasey.kitted.storage.KittedStore")
+                        .getMethod("of", net.minecraft.world.entity.player.Player.class).invoke(null, player);
+                java.lang.reflect.Method set = null;
+                for (var method : inventory.getClass().getMethods()) {
+                    if (method.getName().equals("set") && method.getParameterCount() == 3) {
+                        set = method;
+                    }
+                }
+                ItemStack lantern = new ItemStack(ModContent.item(Kind.LANTERN));
+                ArcDrillItem.setEnergy(lantern, 100_000);
+                player.getInventory().clearContent();
+                set.invoke(inventory, ModContent.id("lantern"), 0, lantern);
+                check("a lantern in the Kitted lantern slot is the carried lantern", Lanterns.carried(player).is(ModContent.item(Kind.LANTERN)));
+            } catch (ReflectiveOperationException | RuntimeException e) {
+                e.printStackTrace();
+                check("Kitted lantern slot: " + e, false);
+            }
+        } else {
+            System.out.println("SELFTEST SKIP Kitted is not loaded");
+        }
+        if (com.itmecasey.barelycore.api.compat.BarelyCoreMods.isLoaded("modjs")) {
+            check("a ModJS script used the ArcTools global and added an assembly recipe", server.getRecipeManager()
+                    .byKey(ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath("arctest", "vein"))).isPresent());
+        } else {
+            System.out.println("SELFTEST SKIP ModJS is not loaded");
+        }
+    }
+
+    private static void registry(MinecraftServer server) {
+        for (Kind kind : Kind.values()) {
+            check(kind.item + " is registered", BuiltInRegistries.ITEM.containsKey(ModContent.id(kind.item)));
+            check(kind.item + " is an Arc Driller tool", ModContent.item(kind) instanceof ArcTool);
+            for (String chip : kind.slots) {
+                check(kind.item + " finds the " + chip + " chip", Augments.chip(chip) != null && Augments.chip(chip) != Items.AIR);
+            }
+        }
+        for (String name : java.util.List.of("arc_pickaxe", "arc_axe", "arc_shovel", "arc_hoe", "arc_grappling_hook", "arc_fishing_rod", "arc_lantern",
+                "arc_tool_head", "arc_tool_haft", "timber_upgrade", "vein_upgrade", "harvest_upgrade", "magnet_upgrade")) {
+            check("recipe loads: " + name, server.getRecipeManager().byKey(ResourceKey.create(Registries.RECIPE, ModContent.id("assembly/" + name))).isPresent());
+        }
+        player.getInventory().clearContent();
+        player.getInventory().add(new ItemStack(Items.IRON_INGOT, 3));
+        player.getInventory().add(new ItemStack(Items.COPPER_INGOT, 2));
+        player.getInventory().add(new ItemStack(Items.LEATHER, 2));
+        check("the Assembly Table builds a haft", AssemblyTableMenu.build(player, ModContent.id("assembly/arc_tool_haft")));
+    }
+
+    private static void power() {
+        ItemStack pick = make(Kind.PICKAXE, Map.of());
+        check("a charged pickaxe digs stone fast", pick.getDestroySpeed(Blocks.STONE.defaultBlockState()) > 5);
+        ItemStack fast = make(Kind.PICKAXE, Map.of("speed", 5));
+        check("Speed makes it faster", fast.getDestroySpeed(Blocks.STONE.defaultBlockState()) > 25);
+        pick = make(Kind.PICKAXE, Map.of());
+        ArcDrillItem.setEnergy(pick, 0);
+        set(AT, Blocks.STONE);
+        face(AT);
+        check("an empty pickaxe has no speed", pick.getDestroySpeed(Blocks.STONE.defaultBlockState()) == 0);
+        player.gameMode.destroyBlock(AT);
+        check("an empty pickaxe breaks nothing", !air(AT));
+        ItemStack pack = new ItemStack(com.itmecasey.arcdriller.ModContent.items().get("battery_pack"));
+        ArcDrillItem.setEnergy(pack, 1_000_000);
+        player.getInventory().setItem(5, pack);
+        player.gameMode.destroyBlock(AT);
+        check("it draws from a battery pack and breaks the block", air(AT) && Gear.energy(player.getMainHandItem()) > 0);
+    }
+
+    private static void wall(Block block) {
+        for (int x = -1; x <= 1; x++) {
+            for (int y = -1; y <= 1; y++) {
+                set(AT.offset(x, y, 0), block);
+            }
+        }
+    }
+
+    private static void pickaxe() {
+        ItemStack pick = make(Kind.PICKAXE, Map.of("width", 2, "height", 2));
+        wall(Blocks.STONE);
+        face(AT);
+        int before = Gear.energy(pick);
+        player.gameMode.destroyBlock(AT);
+        int gone = 0;
+        for (int x = -1; x <= 1; x++) {
+            for (int y = -1; y <= 1; y++) {
+                if (air(AT.offset(x, y, 0))) {
+                    gone++;
+                }
+            }
+        }
+        check("Width II and Height II cut a 3x3 (broke " + gone + ")", gone == 9);
+        check("every block of the cut is paid for", before - Gear.energy(player.getMainHandItem()) == 9 * Gear.cost(player.getMainHandItem()));
+
+        sweep();
+        make(Kind.PICKAXE, Map.of());
+        for (int i = 0; i < 6; i++) {
+            set(AT.east(i), Blocks.IRON_ORE);
+        }
+        face(AT);
+        player.gameMode.destroyBlock(AT);
+        check("without Vein only one ore breaks", !air(AT.east(1)));
+        sweep();
+        make(Kind.PICKAXE, Map.of("vein", 1));
+        for (int i = 0; i < 6; i++) {
+            set(AT.east(i), Blocks.IRON_ORE);
+        }
+        face(AT);
+        player.gameMode.destroyBlock(AT);
+        check("Vein mines the connected ore", air(AT.east(5)));
+
+        sweep();
+        make(Kind.PICKAXE, Map.of("magnet", 1, "auto_smelt", 1));
+        set(AT, Blocks.IRON_ORE);
+        face(AT);
+        player.gameMode.destroyBlock(AT);
+        check("Auto-smelt and Magnet put an iron ingot in the inventory", player.getInventory().countItem(Items.IRON_INGOT) == 1);
+        check("nothing is left on the ground", lying(Items.RAW_IRON) == 0 && lying(Items.IRON_INGOT) == 0);
+
+        sweep();
+        pick = make(Kind.PICKAXE, Map.of());
+        pick.set(ModContent.SETTINGS, Map.of("filter", 1));
+        pick.set(ModContent.FILTER, java.util.List.of("minecraft:cobblestone"));
+        set(AT, Blocks.STONE);
+        face(AT);
+        player.gameMode.destroyBlock(AT);
+        check("a voided item does not drop", air(AT) && lying(Items.COBBLESTONE) == 0);
+
+        sweep();
+        pick = make(Kind.PICKAXE, Map.of());
+        set(AT, Blocks.CHEST);
+        face(AT);
+        player.gameMode.destroyBlock(AT);
+        check("Safe Mining leaves a chest alone", !air(AT));
+        pick.set(ModContent.SETTINGS, Map.of("safe", 0));
+        player.gameMode.destroyBlock(AT);
+        check("with Safe Mining off the chest breaks", air(AT));
+
+        ItemStack lucky = make(Kind.PICKAXE, Map.of("fortune", 3));
+        var enchantments = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
+        check("Fortune III is the vanilla enchantment", EnchantmentHelper.getItemEnchantmentLevel(enchantments.getOrThrow(Enchantments.FORTUNE), lucky) == 3);
+    }
+
+    private static void axe() {
+        make(Kind.AXE, Map.of("timber", 1));
+        for (int y = 0; y < 8; y++) {
+            set(AT.above(y), Blocks.OAK_LOG);
+        }
+        face(AT);
+        player.gameMode.destroyBlock(AT);
+        check("Timber fells the whole trunk", air(AT.above(7)));
+        sweep();
+        ItemStack axe = make(Kind.AXE, Map.of("timber", 1));
+        axe.set(ModContent.SETTINGS, Map.of("timber", 0));
+        for (int y = 0; y < 4; y++) {
+            set(AT.above(y), Blocks.OAK_LOG);
+        }
+        face(AT);
+        player.gameMode.destroyBlock(AT);
+        check("Timber turned down to 0 breaks one log", air(AT) && !air(AT.above(1)));
+        sweep();
+        axe = make(Kind.AXE, Map.of());
+        set(AT, Blocks.OAK_LOG);
+        axe.useOn(use(AT, Direction.NORTH));
+        check("the axe strips a log", level.getBlockState(AT).is(Blocks.STRIPPED_OAK_LOG));
+    }
+
+    private static UseOnContext use(BlockPos pos, Direction side) {
+        return new UseOnContext(player, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(pos), side, pos, false));
+    }
+
+    private static void shovel() {
+        ItemStack shovel = make(Kind.SHOVEL, Map.of("width", 2, "height", 2));
+        wall(Blocks.DIRT);
+        face(AT);
+        player.gameMode.destroyBlock(AT);
+        check("the shovel digs a 3x3", air(AT.offset(1, 1, 0)) && air(AT.offset(-1, -1, 0)));
+        sweep();
+        shovel = make(Kind.SHOVEL, Map.of("width", 2, "height", 2));
+        for (int x = -1; x <= 1; x++) {
+            for (int z = -1; z <= 1; z++) {
+                set(AT.offset(x, 0, z), Blocks.GRASS_BLOCK);
+            }
+        }
+        player.snapTo(AT.getX() + 0.5, AT.getY() + 1, AT.getZ() + 0.5, 0.0F, 90.0F);
+        shovel.useOn(use(AT, Direction.UP));
+        check("the shovel paths an area", level.getBlockState(AT).is(Blocks.DIRT_PATH) && level.getBlockState(AT.offset(1, 0, 1)).is(Blocks.DIRT_PATH));
+    }
+
+    private static void hoe() {
+        ItemStack hoe = make(Kind.HOE, Map.of("width", 2, "height", 2));
+        for (int x = -1; x <= 1; x++) {
+            for (int z = -1; z <= 1; z++) {
+                set(AT.offset(x, 0, z), Blocks.DIRT);
+            }
+        }
+        player.snapTo(AT.getX() + 0.5, AT.getY() + 1, AT.getZ() + 0.5, 0.0F, 90.0F);
+        hoe.useOn(use(AT, Direction.UP));
+        check("the hoe tills a 3x3", level.getBlockState(AT).is(Blocks.FARMLAND) && level.getBlockState(AT.offset(-1, 0, -1)).is(Blocks.FARMLAND));
+        CropBlock wheat = (CropBlock) Blocks.WHEAT;
+        for (int x = -1; x <= 1; x++) {
+            for (int z = -1; z <= 1; z++) {
+                level.setBlock(AT.offset(x, 1, z), wheat.getStateForAge(wheat.getMaxAge()), Block.UPDATE_CLIENTS);
+            }
+        }
+        hoe = make(Kind.HOE, Map.of("width", 2, "height", 2));
+        hoe.useOn(use(AT.above(), Direction.UP));
+        check("without the Harvest chip the crops stay", wheat.isMaxAge(level.getBlockState(AT.above())));
+        hoe = make(Kind.HOE, Map.of("width", 2, "height", 2, "harvest", 1, "magnet", 1));
+        hoe.useOn(use(AT.above(), Direction.UP));
+        check("Harvest replants the area", level.getBlockState(AT.above()).is(Blocks.WHEAT) && !wheat.isMaxAge(level.getBlockState(AT.above()))
+                && !wheat.isMaxAge(level.getBlockState(AT.offset(1, 1, 1))));
+        check("Harvest with Magnet puts the wheat in the inventory", player.getInventory().countItem(Items.WHEAT) == 9);
+    }
+
+    private static void grapple() {
+        ItemStack hook = make(Kind.GRAPPLE, Map.of());
+        for (int x = -3; x <= 3; x++) {
+            for (int y = -3; y <= 3; y++) {
+                set(AT.offset(x, y, 5), Blocks.STONE);
+            }
+        }
+        face(AT);
+        int before = Gear.energy(hook);
+        hook.getItem().use(level, player, InteractionHand.MAIN_HAND);
+        check("using the grappling hook casts it", Grapple.out(player));
+        check("a cast costs energy", before - Gear.energy(hook) == Gear.cost(hook));
+        for (int i = 0; i < 20; i++) {
+            Grapple.tick(player);
+        }
+        Vec3 stuck = Grapple.position(player);
+        check("the hook sticks in the wall", stuck != null && stuck.z > AT.getZ() + 4);
+        hook.getItem().use(level, player, InteractionHand.MAIN_HAND);
+        player.setDeltaMovement(Vec3.ZERO);
+        Grapple.tick(player);
+        check("reeling pulls the player toward the hook", player.getDeltaMovement().z > 0.2);
+        Grapple.clear();
+        check("a cleared hook is gone", !Grapple.out(player));
+
+        sweep();
+        hook = make(Kind.GRAPPLE, Map.of());
+        face(AT);
+        var cow = net.minecraft.world.entity.EntityTypes.COW.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+        cow.setNoAi(true);
+        cow.setNoGravity(true);
+        cow.setPos(AT.getX() + 0.5, player.getEyeY() - 0.7, AT.getZ() + 2.5);
+        level.addFreshEntity(cow);
+        hook.getItem().use(level, player, InteractionHand.MAIN_HAND);
+        for (int i = 0; i < 12; i++) {
+            Grapple.tick(player);
+        }
+        hook.getItem().use(level, player, InteractionHand.MAIN_HAND);
+        check("reeling a hooked mob pulls the mob", cow.getDeltaMovement().z < -0.1);
+        check("and the hook comes back", !Grapple.out(player));
+        cow.discard();
+    }
+
+    private static void rod() {
+        ItemStack rod = make(Kind.ROD, Map.of("speed", 3, "fortune", 2));
+        var enchantments = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
+        check("Speed III is Lure III on the rod", EnchantmentHelper.getItemEnchantmentLevel(enchantments.getOrThrow(Enchantments.LURE), rod) == 3);
+        check("Fortune II is Luck of the Sea II on the rod", EnchantmentHelper.getItemEnchantmentLevel(enchantments.getOrThrow(Enchantments.LUCK_OF_THE_SEA), rod) == 2);
+        int before = Gear.energy(rod);
+        face(AT);
+        rod.getItem().use(level, player, InteractionHand.MAIN_HAND);
+        check("the rod casts a bobber", player.fishing != null);
+        check("a cast costs the rod energy", before - Gear.energy(rod) == Gear.cost(rod));
+        rod.getItem().use(level, player, InteractionHand.MAIN_HAND);
+        check("using it again reels in", player.fishing == null || player.fishing.isRemoved());
+        player.fishing = null;
+        rod = make(Kind.ROD, Map.of());
+        ArcDrillItem.setEnergy(rod, 0);
+        rod.getItem().use(level, player, InteractionHand.MAIN_HAND);
+        check("an empty rod does not cast", player.fishing == null);
+    }
+
+    private static void lantern() {
+        ItemStack lantern = make(Kind.LANTERN, Map.of("range", 5));
+        player.snapTo(AT.getX() + 0.5, AT.getY(), AT.getZ() + 0.5, 0.0F, 0.0F);
+        Lanterns.tick(player);
+        BlockPos eyes = BlockPos.containing(player.getX(), player.getEyeY(), player.getZ());
+        check("a held lantern places light at the player's eyes", level.getBlockState(eyes).is(ModContent.LIGHT));
+        check("Range V is light level 15", level.getBlockState(eyes).getLightEmission() == 15);
+        player.snapTo(AT.getX() + 4.5, AT.getY(), AT.getZ() + 0.5, 0.0F, 0.0F);
+        Lanterns.tick(player);
+        BlockPos moved = BlockPos.containing(player.getX(), player.getEyeY(), player.getZ());
+        check("the light follows", level.getBlockState(moved).is(ModContent.LIGHT) && air(eyes));
+        int before = Gear.energy(lantern);
+        for (int i = 0; i < 20; i++) {
+            Lanterns.tick(player);
+        }
+        check("a lit lantern burns energy", Gear.energy(lantern) < before);
+        lantern.set(ModContent.SETTINGS, Map.of("on", 0));
+        Lanterns.tick(player);
+        check("switching it off removes the light", air(moved));
+        lantern.remove(ModContent.SETTINGS);
+        Lanterns.tick(player);
+        ArcDrillItem.setEnergy(lantern, 0);
+        Lanterns.tick(player);
+        check("an empty lantern goes out", air(moved));
+        Lanterns.clear();
+    }
+
+    private static void settings() {
+        ItemStack pick = make(Kind.PICKAXE, Map.of("width", 5, "vein", 3));
+        ToolSettingsMenu menu = new ToolSettingsMenu(1, player.getInventory());
+        menu.clickMenuButton(player, ToolSettingsMenu.button("width", 2));
+        check("the width slider turns the cut down", Gear.upgrades(pick).width() == 2);
+        menu.clickMenuButton(player, ToolSettingsMenu.button("volume", 30));
+        check("the volume is stored", Math.round(Gear.volume(pick) * 100) == 30);
+        menu.clickMenuButton(player, ToolSettingsMenu.button("color", 0xFF8800));
+        check("the color is stored", Gear.color(pick) == 0xFF8800);
+        menu.clickMenuButton(player, ToolSettingsMenu.button("color", ToolSettingsMenu.OWN_COLOR));
+        check("Default brings the color back", Gear.color(pick) == Gear.DEFAULT_COLOR);
+        menu.clickMenuButton(player, ToolSettingsMenu.button("safe", 0));
+        check("the Safe Mining switch flips", !Gear.safe(pick));
+        menu.clickMenuButton(player, ToolSettingsMenu.button("item3", BuiltInRegistries.ITEM.getId(Items.DIRT) + 1));
+        menu.clickMenuButton(player, ToolSettingsMenu.button("filter", 0));
+        check("a filter place is stored", Gear.filterItems(pick).get(3).equals("minecraft:dirt") && !Gear.keeps(pick, new ItemStack(Items.DIRT)));
+        Map<String, Object> read = ScriptReads.read(player);
+        check("scripts can read the held tool", read != null && "arctools:arc_pickaxe".equals(read.get("id")));
     }
 }

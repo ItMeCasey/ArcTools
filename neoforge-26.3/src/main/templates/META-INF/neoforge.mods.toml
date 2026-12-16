@@ -29,3 +29,31 @@ description='''${mod_description}'''
     versionRange="[${barelycore_version},)"
     ordering="AFTER"
     side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="arcdriller"
+    type="required"
+    versionRange="[2026.12.10,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="arceffects"
+    type="required"
+    versionRange="[2026.12.1,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="kitted"
+    type="optional"
+    versionRange="[2026.12.1,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="modjs"
+    type="optional"
+    versionRange="[2026.12.12,)"
+    ordering="BEFORE"
+    side="BOTH"

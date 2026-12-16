@@ -13,3 +13,6 @@ release/
 *.iml
 __pycache__/
 *.pyc
+
+# sound takes to choose from stay local; the chosen ones are in the assets
+sound-review/takes/

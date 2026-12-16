@@ -1,25 +1,45 @@
 # Project Status
 <!-- status-format: 1 -->
 Updated: 2026-12-16
-Summary: Powered pickaxe, axe, shovel, hoe, grappling hook, fishing rod and lantern for Arc Driller.
-Spend: none
+Summary: Arc Tools (Arc Driller addon) has all seven tools on NeoForge 26.3, tested on a real server and client and ready for Casey to play; nothing branded or released.
+Spend: ElevenLabs sound effects, about 18 credits
 
 ## Foundation
-- [x] Repository, pinned scaffold and Command Center entry (w:1)
+- [x] Repository, scaffold and design plan with Casey's decisions (w:2)
+- [x] NeoForge 26.3 build on Barely Core, dependencies from the private Maven (w:2)
 
-## First iteration
-- [ ] Feature code (w:5)
-- [ ] Unit tests and headless self test pass locally (w:2)
-- [ ] Casey has played it and approved it (w:1)
+## Tools, NeoForge 26.3
+- [x] Pickaxe with area mining and Vein (w:4)
+- [x] Axe with Timber (w:2)
+- [x] Shovel with area digging and paths (w:2)
+- [x] Hoe with area tilling and Harvest (w:2)
+- [x] Grappling hook (w:4)
+- [x] Fishing rod with plasma line (w:3)
+- [x] Lantern with real light and Arc Effects glow (w:4)
+- [x] Magnet chip, battery pack draw, stops when out of power (w:2)
+- [x] Settings page: color, volume, chip sliders, filter, Safe Mining (w:3)
+- [x] 3D models with parts for every chip (w:5)
+- [~] Sounds: chooser page built with two takes each, waiting for Casey to pick (w:2)
 
-## Branding and listing
-- [ ] Icon picked, banners, description and listing (w:2)
-- [ ] CurseForge project created and id recorded (w:1)
+## Compatibility and tooling
+- [x] Kitted lantern slot, tested with Kitted installed (w:2)
+- [x] BEI, JEI and REI, checked on a client (EMI has no 26.3 build) (w:2)
+- [x] ModJS global, tested with ModJS installed (w:3)
+- [~] KubeJS helper script; no 26.3 KubeJS build to run it against (w:1)
+
+## Testing and release
+- [x] Unit tests and headless self test (w:3)
+- [x] Client screenshot tour (w:2)
+- [ ] Casey has played it and said it is good (w:2)
+- [ ] Icon pick, branding and listing (w:3)
+- [ ] CurseForge project (w:1)
+- [ ] Shared CI (w:2)
+- [ ] First beta release (w:2)
+
+## Documentation
+- [x] Scripting docs in the repo (w:1)
 - [ ] Wiki built (w:2)
 - [ ] Wiki live (w:1)
 
-## Testing and release
-- [ ] Shared CI installed and green (w:1)
-- [ ] Recipe viewer and in-world info integrations (w:3)
-- [ ] ModJS global and KubeJS support (w:3)
-- [ ] First beta on CurseForge (w:1)
+## Ports
+- [ ] 26.4 and the other versions and loaders, after the first release (w:5)

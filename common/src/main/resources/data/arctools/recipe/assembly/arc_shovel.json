@@ -1,0 +1,30 @@
+{
+  "type": "arcdriller:assembly",
+  "category": "drill",
+  "ingredients": [
+    {
+      "ingredient": "arctools:arc_tool_head",
+      "count": 1
+    },
+    {
+      "ingredient": "arctools:arc_tool_haft",
+      "count": 1
+    },
+    {
+      "ingredient": "arcdriller:power_pack",
+      "count": 1
+    },
+    {
+      "ingredient": "arcdriller:control_board",
+      "count": 1
+    },
+    {
+      "ingredient": "minecraft:diamond",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "arctools:arc_shovel",
+    "count": 1
+  }
+}

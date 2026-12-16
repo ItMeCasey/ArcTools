@@ -1,0 +1,82 @@
+{
+  "cast": {
+    "subtitle": "subtitles.arctools.cast",
+    "sounds": [
+      {
+        "name": "minecraft:entity.fishing_bobber.throw",
+        "type": "event",
+        "volume": 0.6
+      }
+    ]
+  },
+  "reel": {
+    "subtitle": "subtitles.arctools.reel",
+    "sounds": [
+      {
+        "name": "minecraft:entity.fishing_bobber.retrieve",
+        "type": "event",
+        "volume": 0.8
+      }
+    ]
+  },
+  "hook": {
+    "subtitle": "subtitles.arctools.hook",
+    "sounds": [
+      {
+        "name": "arceffects:hit_marker_metal",
+        "type": "event",
+        "volume": 0.5
+      }
+    ]
+  },
+  "fell": {
+    "subtitle": "subtitles.arctools.fell",
+    "sounds": [
+      {
+        "name": "arceffects:lightning",
+        "type": "event",
+        "volume": 0.45
+      }
+    ]
+  },
+  "vein": {
+    "subtitle": "subtitles.arctools.vein",
+    "sounds": [
+      {
+        "name": "arceffects:lightning",
+        "type": "event",
+        "volume": 0.45
+      }
+    ]
+  },
+  "harvest": {
+    "subtitle": "subtitles.arctools.harvest",
+    "sounds": [
+      {
+        "name": "arceffects:pulse",
+        "type": "event",
+        "volume": 0.5
+      }
+    ]
+  },
+  "lantern_on": {
+    "subtitle": "subtitles.arctools.lantern_on",
+    "sounds": [
+      {
+        "name": "arceffects:charge_up",
+        "type": "event",
+        "volume": 0.35
+      }
+    ]
+  },
+  "lantern_off": {
+    "subtitle": "subtitles.arctools.lantern_off",
+    "sounds": [
+      {
+        "name": "arceffects:tether",
+        "type": "event",
+        "volume": 0.3
+      }
+    ]
+  }
+}
