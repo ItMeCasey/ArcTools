@@ -19,7 +19,7 @@ Spend: ElevenLabs sound effects, about 18 credits
 - [x] Magnet chip, battery pack draw, stops when out of power (w:2)
 - [x] Settings page: color, volume, chip sliders, filter, Safe Mining (w:3)
 - [x] 3D models with parts for every chip (w:5)
-- [~] Sounds: chooser page built with two takes each, waiting for Casey to pick (w:2)
+- [x] Sounds: all eight picked by Casey on the chooser page (w:2)
 
 ## Compatibility and tooling
 - [x] Kitted lantern slot, tested with Kitted installed (w:2)

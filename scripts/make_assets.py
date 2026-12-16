@@ -334,7 +334,7 @@ GUI = {
     "width": "Width", "height": "Height", "depth": "Depth", "vein": "Vein", "timber": "Timber", "light": "Brightness", "filter": "Filter",
     "filter.0": "Off", "filter.1": "Void", "filter.2": "Keep",
 }
-# placeholders until the sounds are picked on the chooser page: event, volume, subtitle
+# event, volume and subtitle. The event is the placeholder for a sound with no chosen take in assets/arctools/sounds.
 SOUNDS = {
     "cast": ("minecraft:entity.fishing_bobber.throw", 0.6, "Arc tool casts"),
     "reel": ("minecraft:entity.fishing_bobber.retrieve", 0.8, "Arc tool reels"),
@@ -357,7 +357,9 @@ def lang_and_sounds():
     lang["kitted.slot.arctools.lantern"] = "Lantern"
     sounds = {}
     for name, (event, volume, subtitle) in SOUNDS.items():
-        sounds[name] = {"subtitle": f"subtitles.{NS}.{name}", "sounds": [{"name": event, "type": "event", "volume": volume}]}
+        chosen = (ASSETS / f"sounds/{name}.ogg").exists()
+        sound = {"name": f"{NS}:{name}", "volume": 0.6} if chosen else {"name": event, "type": "event", "volume": volume}
+        sounds[name] = {"subtitle": f"subtitles.{NS}.{name}", "sounds": [sound]}
         lang[f"subtitles.{NS}.{name}"] = subtitle
     write(ASSETS / "lang/en_us.json", lang)
     write(ASSETS / "sounds.json", sounds)
