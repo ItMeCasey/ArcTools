@@ -222,60 +222,13 @@ def models():
     write(ASSETS / "blockstates/lantern_light.json", {"variants": {"": {"model": "minecraft:block/air"}}})
 
 
-# ---- flat icons for the two parts and the four chips
-
-def icon(name, draw):
-    image = Image.new("RGBA", (16, 16))
-    draw(ImageDraw.Draw(image))
-    image.save(ASSETS / f"textures/item/{name}.png")
-    write(ASSETS / f"models/item/{name}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:item/{name}"}})
-    write(ASSETS / f"items/{name}.json", {"model": ref(name)})
-
-
-def chip_icon(symbol, color):
-    def draw(d):
-        for i in range(3):
-            for edge in ((0, 4 + i * 3, 2, 5 + i * 3), (13, 4 + i * 3, 15, 5 + i * 3)):
-                d.rectangle(edge, fill=(226, 176, 58, 255))
-        d.rectangle([2, 1, 13, 14], fill=(58, 61, 70, 255), outline=(20, 21, 27, 255))
-        d.line([3, 2, 12, 2], fill=(104, 109, 122, 255))
-        d.line([3, 2, 3, 13], fill=(104, 109, 122, 255))
-        d.rectangle([4, 3, 11, 12], fill=(20, 21, 27, 255))
-        for y, row in enumerate(symbol):
-            for x, c in enumerate(row):
-                if c != ".":
-                    d.point((4 + x, 4 + y), fill=color + (255,) if c == "#" else (235, 250, 255, 255))
-    return draw
-
-
-def head_part(d):
-    d.rectangle([4, 4, 11, 12], fill=(66, 70, 82, 255), outline=(20, 21, 27, 255))
-    d.rectangle([3, 3, 12, 4], fill=(206, 160, 62, 255))
-    d.rectangle([3, 12, 12, 13], fill=(206, 160, 62, 255))
-    d.rectangle([6, 6, 9, 10], fill=(64, 216, 255, 255))
-    d.rectangle([7, 7, 8, 9], fill=(210, 248, 255, 255))
-    d.rectangle([6, 5, 9, 5], fill=(200, 108, 64, 255))
-    d.rectangle([6, 11, 9, 11], fill=(200, 108, 64, 255))
-
-
-def haft_part(d):
-    for i in range(10):
-        x, y = 3 + i, 12 - i
-        color = (48, 40, 38) if i < 4 else (66, 70, 82)
-        d.rectangle([x - 1, y, x, y + 1], fill=color + (255,))
-    d.rectangle([1, 12, 4, 15], fill=(206, 160, 62, 255))
-    d.rectangle([6, 7, 9, 10], fill=(206, 160, 62, 255))
-    d.rectangle([12, 1, 14, 3], fill=(200, 108, 64, 255))
-    d.point((2, 14), fill=(64, 216, 255, 255))
-
+# ---- flat icons for the two parts and the four chips, cut from Casey's sheet by scripts/cut_icons.py
 
 def icons():
-    icon("arc_tool_head", head_part)
-    icon("arc_tool_haft", haft_part)
-    icon("timber_upgrade", chip_icon(["...oo...", "..####..", ".######.", "..####..", ".######.", "########", "...oo...", "...oo..."], (84, 220, 100)))
-    icon("vein_upgrade", chip_icon(["##......", "###..##.", ".##.###.", "..#oo#..", "..#oo#..", ".###.##.", ".##..###", "......##"], (190, 110, 255)))
-    icon("harvest_upgrade", chip_icon(["...##...", "..#oo#..", "...##...", ".##oo##.", "#oo##oo#", ".##oo##.", "...##...", "...##..."], (240, 200, 64)))
-    icon("magnet_upgrade", chip_icon(["..####..", ".######.", "###..###", "##....##", "##....##", "##....##", "oo....oo", "oo....oo"], (250, 72, 84)))
+    for name in ("arc_tool_head", "arc_tool_haft", "timber_upgrade", "vein_upgrade", "harvest_upgrade", "magnet_upgrade"):
+        shutil.copyfile(ROOT / f"art/icons/{name}.png", ASSETS / f"textures/item/{name}.png")
+        write(ASSETS / f"models/item/{name}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:item/{name}"}})
+        write(ASSETS / f"items/{name}.json", {"model": ref(name)})
 
 
 # ---- data
