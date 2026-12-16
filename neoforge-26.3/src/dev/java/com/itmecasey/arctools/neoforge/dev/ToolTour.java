@@ -252,6 +252,7 @@ public final class ToolTour {
     }
 
     private static boolean walking;
+    private static final java.util.List<java.util.UUID> OTHERS = new java.util.ArrayList<>();
     private static int walked;
     private static long frames;
     private static long since;
@@ -269,6 +270,8 @@ public final class ToolTour {
             onServer(player -> {
                 player.getInventory().clearContent();
                 Lanterns.clear();
+                OTHERS.forEach(id -> com.itmecasey.arceffects.api.ArcEffects.stop(player.level(), player.position(), id));
+                OTHERS.clear();
             });
         });
         then(30, () -> {
@@ -298,6 +301,17 @@ public final class ToolTour {
         });
     }
 
+    /** The glows of {@code count} other players' lit lanterns, standing in view. */
+    private static void crowd(int count) {
+        then(1, () -> onServer(player -> {
+            for (int i = 0; i < count; i++) {
+                var at = com.itmecasey.arceffects.api.Anchor.at(new net.minecraft.world.phys.Vec3(-6 + 4 * i, g + 1.3, 10));
+                OTHERS.add(com.itmecasey.arceffects.api.ArcEffects.beam("straight", "motes").color(0x35D6FF).intensity(0.8F).width(0.01F)
+                        .light(6).silent().from(at).to(at).life(0).play(player.level()));
+            }
+        }));
+    }
+
     private static void benchPlan() {
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.client.event.RenderFrameEvent.Post.class, event -> {
             long now = System.nanoTime();
@@ -323,10 +337,19 @@ public final class ToolTour {
         });
         phase("empty hand", -1, true, true, false);
         phase("lantern off", 0, true, true, false);
-        phase("lantern on (default)", 1, false, true, false);
-        phase("lantern on, glow switched on", 1, true, true, false);
+        phase("lantern on, glow off", 1, false, true, false);
+        phase("lantern on, glow on", 1, true, true, false);
+        phase("4 lanterns, glow off", 1, false, true, false);
+        phase("4 lanterns, glow on", 1, true, true, false);
+        // the crowd's glows go in once the phase has set itself up, ahead of its settling time
+        Step measure = STEPS.pollLast();
+        Step settle = STEPS.pollLast();
+        crowd(3);
+        STEPS.add(settle);
+        STEPS.add(measure);
         phase("walk, empty hand", -1, true, true, true);
-        phase("walk, lantern on (default)", 1, false, true, true);
+        phase("walk, lantern on, glow off", 1, false, true, true);
+        phase("walk, lantern on, glow on", 1, true, true, true);
         then(10, () -> {
             System.out.println("ARCTOOLS-SHOTS done");
             Minecraft.getInstance().stop();

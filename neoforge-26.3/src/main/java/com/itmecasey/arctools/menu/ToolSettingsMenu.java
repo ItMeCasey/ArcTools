@@ -81,7 +81,7 @@ public class ToolSettingsMenu extends AbstractContainerMenu {
         switch (setting) {
             case "safe" -> next.put(setting, Gear.safe(held) ? 0 : 1);
             case "on" -> next.put(setting, Gear.lit(held) ? 0 : 1);
-            case "glow" -> next.put(setting, 1 - Gear.setting(held, setting, 0));
+            case "glow" -> next.put(setting, 1 - Gear.setting(held, setting, 1));
             case "filter" -> next.put(setting, (Gear.setting(held, setting, 0) + 1) % 3);
             case "color" -> {
                 if (value >= OWN_COLOR) {

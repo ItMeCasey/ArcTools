@@ -123,8 +123,7 @@ public final class Lanterns {
             ToolScriptEvents.fire("lantern", player.getName().getString(), 1);
         }
         lit.stack = stack;
-        // the glow is off unless chosen: while it is on screen Arc Effects costs most of the frame rate
-        if (Gear.setting(stack, "glow", 0) == 0) {
+        if (Gear.setting(stack, "glow", 1) == 0) {
             if (lit.glow != null) {
                 ArcEffects.stop(level, player.position(), lit.glow);
                 lit.glow = null;

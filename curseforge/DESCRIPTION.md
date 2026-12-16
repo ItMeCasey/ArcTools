@@ -14,7 +14,7 @@ Build them from parts on the Assembly Table, charge them, and fit them with upgr
 - **Arc Hoe:** tills an area. With Harvest, one click harvests a field of grown crops and replants it.
 - **Arc Grappling Hook:** cast and reel like a fishing rod. Hooked in a block it pulls you there, hooked on a mob or an item it pulls that to you.
 - **Arc Fishing Rod:** a plasma line, with Lure, Luck of the Sea and a cooked catch from its chips.
-- **Arc Lantern:** right-click to switch it on. Real light that follows you and reaches far past a torch, with an optional plasma glow.
+- **Arc Lantern:** right-click to switch it on. Real light that follows you and reaches far past a torch, with a plasma glow in the color you choose.
 
 ![Arc Grappling Hook](https://raw.githubusercontent.com/ItMeCasey/ArcTools/main/gallery/grappling_hook.png)
 
