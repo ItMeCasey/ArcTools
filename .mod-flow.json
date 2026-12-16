@@ -3,5 +3,6 @@
   "id": "arctools",
   "name": "Arc Tools",
   "repo": "ItMeCasey/ArcTools",
-  "tested_commit": "49226b4d87694da9d11c5ab6348cd7e709aeee8f"
+  "tested_commit": "49226b4d87694da9d11c5ab6348cd7e709aeee8f",
+  "smoked_commit": "49226b4d87694da9d11c5ab6348cd7e709aeee8f"
 }
