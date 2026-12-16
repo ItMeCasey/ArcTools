@@ -61,7 +61,12 @@ public final class Gear {
     }
 
     public static int lightLevel(ItemStack stack) {
-        return Math.min(ToolRules.lightLevel(fitted(stack)), setting(stack, "light", 15));
+        return Math.clamp(setting(stack, "light", 15), 1, 15);
+    }
+
+    /** Whether a lantern has been switched on. */
+    public static boolean lit(ItemStack stack) {
+        return setting(stack, "on", 0) != 0;
     }
 
     public static boolean has(ItemStack stack, String chip) {

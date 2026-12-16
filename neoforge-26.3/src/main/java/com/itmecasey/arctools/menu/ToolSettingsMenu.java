@@ -79,7 +79,8 @@ public class ToolSettingsMenu extends AbstractContainerMenu {
         }
         Map<String, Integer> next = new HashMap<>(held.getOrDefault(ModContent.SETTINGS, Map.of()));
         switch (setting) {
-            case "safe", "on" -> next.put(setting, 1 - Gear.setting(held, setting, 1));
+            case "safe" -> next.put(setting, Gear.safe(held) ? 0 : 1);
+            case "on" -> next.put(setting, Gear.lit(held) ? 0 : 1);
             case "filter" -> next.put(setting, (Gear.setting(held, setting, 0) + 1) % 3);
             case "color" -> {
                 if (value >= OWN_COLOR) {

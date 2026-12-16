@@ -1,6 +1,8 @@
 package com.itmecasey.arctools.item;
 
+import com.itmecasey.arcdriller.Augments;
 import com.itmecasey.arcdriller.item.ArcTool;
+import net.minecraft.ChatFormatting;
 import com.itmecasey.arctools.Gear;
 import com.itmecasey.arctools.Kind;
 import com.itmecasey.arctools.Menus;
@@ -104,6 +106,14 @@ public interface ArcHandheld extends ArcTool {
     static void tooltip(ItemStack stack, Consumer<Component> tooltip) {
         TooltipLines.build(lines -> lines.value(Component.translatable("tooltip.arctools.stored"),
                 Component.translatable("tooltip.arctools.energy", Gear.energy(stack), Gear.capacity(stack)))).forEach(tooltip);
+        Map<String, Integer> fitted = Gear.fitted(stack);
+        for (String chip : Gear.kind(stack).slots) {
+            int level = fitted.getOrDefault(chip, 0);
+            if (level > 0) {
+                var line = new ItemStack(Augments.chip(chip)).getHoverName().copy();
+                tooltip.accept((level > 1 ? line.append(" " + level) : line).withStyle(ChatFormatting.AQUA));
+            }
+        }
     }
 
     static int barWidth(ItemStack stack) {

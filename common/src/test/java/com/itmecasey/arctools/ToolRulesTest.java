@@ -25,7 +25,7 @@ class ToolRulesTest {
     void levelsAreClamped() {
         assertEquals(256, ToolRules.timber(Map.of("timber", 99)));
         assertEquals(0, ToolRules.vein(Map.of("vein", -3)));
-        assertEquals(15, ToolRules.lightLevel(Map.of("range", 5)));
+        assertEquals(28, ToolRules.lightReach(Map.of("range", 5)));
     }
 
     @Test

@@ -169,6 +169,7 @@ public final class SelfTest {
                 }
                 ItemStack lantern = new ItemStack(ModContent.item(Kind.LANTERN));
                 ArcDrillItem.setEnergy(lantern, 100_000);
+                lantern.set(ModContent.SETTINGS, Map.of("on", 1));
                 player.getInventory().clearContent();
                 set.invoke(inventory, ModContent.id("lantern"), 0, lantern);
                 check("a lantern in the Kitted lantern slot is the carried lantern", Lanterns.carried(player).is(ModContent.item(Kind.LANTERN)));
@@ -437,26 +438,51 @@ public final class SelfTest {
         player.snapTo(AT.getX() + 0.5, AT.getY(), AT.getZ() + 0.5, 0.0F, 0.0F);
         Lanterns.tick(player);
         BlockPos eyes = BlockPos.containing(player.getX(), player.getEyeY(), player.getZ());
-        check("a held lantern places light at the player's eyes", level.getBlockState(eyes).is(ModContent.LIGHT));
-        check("Range V is light level 15", level.getBlockState(eyes).getLightEmission() == 15);
+        check("holding a lantern that is off gives no light", air(eyes));
+        lantern.getItem().use(level, player, InteractionHand.MAIN_HAND);
+        Lanterns.tick(player);
+        check("right-click switches it on", level.getBlockState(eyes).is(ModContent.LIGHT));
+        check("the light is full strength", level.getBlockState(eyes).getLightEmission() == 15);
+        int lights = 0;
+        double farthest = 0;
+        for (BlockPos p : BlockPos.betweenClosed(eyes.offset(-32, -8, -32), eyes.offset(32, 10, 32))) {
+            if (level.isLoaded(p) && level.getBlockState(p).is(ModContent.LIGHT)) {
+                lights++;
+                farthest = Math.max(farthest, Math.sqrt(p.distSqr(eyes)));
+            }
+        }
+        check("full-strength lights reach past a torch's range (" + lights + " lights, farthest " + (int) farthest + ")", lights > 10 && farthest > 15);
+        lantern.getItem().use(level, player, InteractionHand.MAIN_HAND);
+        Lanterns.tick(player);
+        int left = 0;
+        for (BlockPos p : BlockPos.betweenClosed(eyes.offset(-32, -8, -32), eyes.offset(32, 10, 32))) {
+            if (level.isLoaded(p) && level.getBlockState(p).is(ModContent.LIGHT)) {
+                left++;
+            }
+        }
+        check("right-click switches it off and every light goes (" + left + " left)", left == 0);
+        lantern.getItem().use(level, player, InteractionHand.MAIN_HAND);
+        Lanterns.tick(player);
         player.snapTo(AT.getX() + 4.5, AT.getY(), AT.getZ() + 0.5, 0.0F, 0.0F);
         Lanterns.tick(player);
         BlockPos moved = BlockPos.containing(player.getX(), player.getEyeY(), player.getZ());
-        check("the light follows", level.getBlockState(moved).is(ModContent.LIGHT) && air(eyes));
+        check("the light follows", level.getBlockState(moved).is(ModContent.LIGHT));
         int before = Gear.energy(lantern);
         for (int i = 0; i < 20; i++) {
             Lanterns.tick(player);
         }
         check("a lit lantern burns energy", Gear.energy(lantern) < before);
-        lantern.set(ModContent.SETTINGS, Map.of("on", 0));
-        Lanterns.tick(player);
-        check("switching it off removes the light", air(moved));
-        lantern.remove(ModContent.SETTINGS);
-        Lanterns.tick(player);
         ArcDrillItem.setEnergy(lantern, 0);
         Lanterns.tick(player);
         check("an empty lantern goes out", air(moved));
         Lanterns.clear();
+        sweep();
+
+        java.util.List<String> lines = new java.util.ArrayList<>();
+        ItemStack pick = make(Kind.PICKAXE, Map.of("vein", 3, "magnet", 1));
+        com.itmecasey.arctools.item.ArcHandheld.tooltip(pick, line -> lines.add(line.getString()));
+        check("the tooltip lists the installed chips " + lines, lines.stream().anyMatch(l -> l.contains("vein") || l.contains("Vein"))
+                && lines.stream().anyMatch(l -> l.contains("magnet") || l.contains("Magnet")));
     }
 
     private static void settings() {

@@ -346,8 +346,19 @@ public final class ToolTour {
             onServer(player -> player.getInventory().clearContent());
         });
         shot(80, "night_dark");
-        then(5, () -> onServer(player -> player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.OFFHAND, make(player, Kind.LANTERN, true))));
+        then(5, () -> onServer(player -> {
+            ItemStack lantern = make(player, Kind.LANTERN, true);
+            lantern.set(ModContent.SETTINGS, Map.of("on", 1));
+            player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.OFFHAND, lantern);
+        }));
         shot(100, "night_lantern");
+        then(1, () -> {
+            Minecraft.getInstance().options.framerateLimit().set(260);
+            Minecraft.getInstance().options.enableVsync().set(false);
+        });
+        then(200, () -> System.out.println("ARCTOOLS-SHOTS fps lit " + Minecraft.getInstance().getFps()));
+        then(5, () -> onServer(player -> player.getInventory().clearContent()));
+        then(200, () -> System.out.println("ARCTOOLS-SHOTS fps unlit " + Minecraft.getInstance().getFps()));
         then(2, () -> {
             Minecraft minecraft = Minecraft.getInstance();
             BlockPos eyes = BlockPos.containing(minecraft.player.getEyePosition());

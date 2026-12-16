@@ -75,7 +75,7 @@ public class ToolSettingsScreen extends CoreContainerScreen<ToolSettingsMenu> {
             y += 17;
         }
         if (kind == Kind.LANTERN) {
-            addRenderableWidget(new SlideSwitch(panelLeft() + LABEL, y, () -> Gear.setting(tool(), "on", 1) != 0, () -> send("on", 0), name("on")));
+            addRenderableWidget(new SlideSwitch(panelLeft() + LABEL, y, () -> Gear.lit(tool()), () -> send("on", 0), name("on")));
             y += 17;
         }
         y = slider(y, "volume", 0, 100, () -> Math.round(Gear.volume(tool()) * 100));
@@ -95,7 +95,7 @@ public class ToolSettingsScreen extends CoreContainerScreen<ToolSettingsMenu> {
             y = slider(y, "timber", 0, ToolRules.timber(fitted), () -> Gear.timber(tool()));
         }
         if (kind == Kind.LANTERN) {
-            slider(y, "light", 1, ToolRules.lightLevel(fitted), () -> Gear.lightLevel(tool()));
+            slider(y, "light", 1, 15, () -> Gear.lightLevel(tool()));
         }
         if (kind.digs()) {
             filter = addRenderableWidget(new TextButton(panelLeft() + CONTROL, panelTop() + FILTER_Y - 1, 60, Component.empty(),

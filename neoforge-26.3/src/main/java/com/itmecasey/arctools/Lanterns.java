@@ -6,8 +6,10 @@ import com.itmecasey.arctools.compat.KittedSlot;
 import com.itmecasey.arctools.script.ToolScriptEvents;
 import com.itmecasey.barelycore.api.compat.BarelyCoreMods;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.MinecraftServer;
@@ -18,12 +20,18 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
 
 /** Keeps a light block and a glow with every player whose lantern is lit. */
 public final class Lanterns {
     private static final class Lit {
         ServerLevel level;
-        BlockPos pos;
+        Set<BlockPos> lights = new HashSet<>();
+        BlockPos placedFrom;
+        int placedReach;
+        int placedLevel;
         UUID glow;
         ItemStack stack;
         int color;
@@ -38,7 +46,7 @@ public final class Lanterns {
 
     static boolean claimed(ServerLevel level, BlockPos pos) {
         for (Lit lit : LIT.values()) {
-            if (lit.level == level && pos.equals(lit.pos)) {
+            if (lit.level == level && lit.lights.contains(pos)) {
                 return true;
             }
         }
@@ -64,7 +72,7 @@ public final class Lanterns {
     }
 
     private static boolean burning(ItemStack stack) {
-        return Gear.kind(stack) == Kind.LANTERN && Gear.setting(stack, "on", 1) != 0;
+        return Gear.kind(stack) == Kind.LANTERN && Gear.lit(stack);
     }
 
     public static void tick(MinecraftServer server) {
@@ -124,34 +132,77 @@ public final class Lanterns {
             lit.glow = ArcEffects.beam("straight", "motes").color(color).intensity(0.8F).width(0.01F).light(radius).silent()
                     .from(at).to(at).life(0).play(level);
         }
-        place(lit, player, Gear.lightLevel(stack));
+        place(lit, player, ToolRules.lightReach(Gear.fitted(stack)), Gear.lightLevel(stack));
         if (++lit.ticks % 20 == 0) {
             Gear.spend(player, stack);
         }
     }
 
-    private static void place(Lit lit, ServerPlayer player, int brightness) {
+    /** How far apart the lights stand. They sit on a grid fixed to the world, so walking only changes the ones at the edge. */
+    private static final int SPACING = 6;
+
+    /**
+     * One light block cannot be brighter than 15 or reach much past a torch, so a lantern carries many: one at the player and
+     * one at every grid point within its reach that the player can see.
+     */
+    private static void place(Lit lit, ServerPlayer player, int reach, int brightness) {
         ServerLevel level = lit.level;
         BlockPos eyes = BlockPos.containing(player.getX(), player.getEyeY(), player.getZ());
-        BlockPos spot = null;
+        boolean same = eyes.equals(lit.placedFrom) && reach == lit.placedReach && brightness == lit.placedLevel;
+        if (same && lit.ticks % 20 != 0) {
+            return;
+        }
+        lit.placedFrom = eyes;
+        lit.placedReach = reach;
+        lit.placedLevel = brightness;
+        Set<BlockPos> wanted = new HashSet<>();
         for (BlockPos candidate : new BlockPos[] {eyes, eyes.above(), eyes.below()}) {
-            BlockState there = level.getBlockState(candidate);
-            if (there.isAir() || there.is(ModContent.LIGHT)) {
-                spot = candidate;
+            if (free(level, candidate)) {
+                wanted.add(candidate);
                 break;
             }
         }
-        BlockPos old = lit.pos;
-        lit.pos = spot;
-        if (spot != null) {
-            BlockState wanted = ModContent.LIGHT.defaultBlockState().setValue(LanternLightBlock.LEVEL, brightness);
-            if (level.getBlockState(spot) != wanted) {
-                level.setBlock(spot, wanted, Block.UPDATE_ALL);
+        Vec3 from = player.getEyePosition();
+        int y = Math.floorDiv(eyes.getY(), 3) * 3;
+        for (int x = Math.floorDiv(eyes.getX() - reach, SPACING) * SPACING; x <= eyes.getX() + reach; x += SPACING) {
+            for (int z = Math.floorDiv(eyes.getZ() - reach, SPACING) * SPACING; z <= eyes.getZ() + reach; z += SPACING) {
+                int dx = x - eyes.getX();
+                int dz = z - eyes.getZ();
+                if (dx * dx + dz * dz > reach * reach) {
+                    continue;
+                }
+                // the first height at this spot that is open and in sight: level, then up a slope or down one
+                for (int dy : new int[] {2, 5, -1, 8, -4}) {
+                    BlockPos spot = new BlockPos(x, y + dy, z);
+                    if (free(level, spot) && level.clip(new ClipContext(from, Vec3.atCenterOf(spot), ClipContext.Block.VISUAL,
+                            ClipContext.Fluid.NONE, player)).getType() == HitResult.Type.MISS) {
+                        wanted.add(spot);
+                        break;
+                    }
+                }
             }
         }
-        if (old != null && !old.equals(spot)) {
-            clearBlock(level, old);
+        Set<BlockPos> old = lit.lights;
+        lit.lights = wanted;
+        BlockState state = ModContent.LIGHT.defaultBlockState().setValue(LanternLightBlock.LEVEL, brightness);
+        for (BlockPos spot : wanted) {
+            if (level.getBlockState(spot) != state) {
+                level.setBlock(spot, state, Block.UPDATE_ALL);
+            }
         }
+        for (BlockPos spot : old) {
+            if (!wanted.contains(spot)) {
+                clearBlock(level, spot);
+            }
+        }
+    }
+
+    private static boolean free(ServerLevel level, BlockPos pos) {
+        if (!level.isInWorldBounds(pos) || !level.isLoaded(pos)) {
+            return false;
+        }
+        BlockState there = level.getBlockState(pos);
+        return there.isAir() || there.is(ModContent.LIGHT);
     }
 
     private static void clearBlock(ServerLevel level, BlockPos pos) {
@@ -161,13 +212,11 @@ public final class Lanterns {
     }
 
     private static void douse(Lit lit) {
-        BlockPos pos = lit.pos;
-        lit.pos = null;
-        if (pos != null) {
-            clearBlock(lit.level, pos);
-        }
+        Set<BlockPos> lights = lit.lights;
+        lit.lights = new HashSet<>();
+        lights.forEach(pos -> clearBlock(lit.level, pos));
         if (lit.glow != null) {
-            ArcEffects.stop(lit.level, pos == null ? net.minecraft.world.phys.Vec3.ZERO : net.minecraft.world.phys.Vec3.atCenterOf(pos), lit.glow);
+            ArcEffects.stop(lit.level, lit.placedFrom == null ? Vec3.ZERO : Vec3.atCenterOf(lit.placedFrom), lit.glow);
         }
     }
 

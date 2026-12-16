@@ -2,6 +2,9 @@ package com.itmecasey.arctools.item;
 
 import com.itmecasey.arctools.Gear;
 import com.itmecasey.arctools.Kind;
+import com.itmecasey.arctools.ModContent;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.function.Consumer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
@@ -27,7 +30,16 @@ public class ArcLanternItem extends Item implements ArcHandheld {
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
         InteractionResult settings = ArcHandheld.settings(level, player);
-        return settings != null ? settings : InteractionResult.PASS;
+        if (settings != null) {
+            return settings;
+        }
+        if (!level.isClientSide()) {
+            ItemStack stack = player.getItemInHand(hand);
+            Map<String, Integer> next = new HashMap<>(stack.getOrDefault(ModContent.SETTINGS, Map.of()));
+            next.put("on", Gear.lit(stack) ? 0 : 1);
+            stack.set(ModContent.SETTINGS, Map.copyOf(next));
+        }
+        return InteractionResult.CONSUME;
     }
 
     // core-bypass: NeoForge's item hook for the re-equip animation; Core has no counterpart
