@@ -11,6 +11,7 @@ import com.itmecasey.arctools.Lanterns;
 import com.itmecasey.arctools.ModContent;
 import com.itmecasey.arctools.ScriptReads;
 import com.itmecasey.arctools.menu.ToolSettingsMenu;
+import com.itmecasey.barelycore.api.compat.BarelyCoreTransfers;
 import com.itmecasey.barelycore.api.event.BarelyCoreEvents;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
@@ -23,6 +24,9 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.projectile.FishingHook;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -152,7 +156,151 @@ public final class SelfTest {
         lantern();
         sweep();
         settings();
+        sweep();
+        loaderHooks();
         integrations(server);
+    }
+
+    /** What each loader wires up in its own way: energy, drops, catches, hook heads on disk and the item hooks. */
+    private static void loaderHooks() {
+        for (Kind kind : Kind.values()) {
+            ItemStack stack = make(kind, Map.of("capacity", 2));
+            ArcDrillItem.setEnergy(stack, 0);
+            var held = BarelyCoreTransfers.energy(player, InteractionHand.MAIN_HAND);
+            check(kind.item + " shows other mods its energy, sized by its chips", held != null && held.capacity() == Gear.capacity(stack));
+            check(kind.item + " can be charged by other mods", held != null && held.insert(1000, false) == 1000 && Gear.energy(player.getMainHandItem()) == 1000);
+            check(kind.item + " cannot be drained by other mods", held != null && held.extract(500, false) == 0 && Gear.energy(player.getMainHandItem()) == 1000);
+
+            ItemStack full = player.getMainHandItem().copy();
+            ItemStack used = full.copy();
+            ArcDrillItem.setEnergy(used, 500);
+            Object restart = itemHook(full.getItem(), "shouldCauseReequipAnimation", full, used, false);
+            if (restart == null) {
+                restart = itemHook(full.getItem(), "allowComponentsUpdateAnimation", player, InteractionHand.MAIN_HAND, full, used);
+            }
+            check(kind.item + " does not replay the equip animation when its charge changes", Boolean.FALSE.equals(restart));
+            if (kind.digs()) {
+                Object reset = itemHook(full.getItem(), "shouldCauseBlockBreakReset", full, used);
+                Object go = itemHook(full.getItem(), "allowContinuingBlockBreaking", player, full, used);
+                check(kind.item + " keeps digging when its charge changes", Boolean.FALSE.equals(reset) || reset == null && Boolean.TRUE.equals(go));
+            }
+        }
+
+        sweep();
+        make(Kind.PICKAXE, Map.of());
+        set(AT, Blocks.IRON_ORE);
+        face(AT);
+        player.gameMode.destroyBlock(AT);
+        check("a drop without the Magnet chip has the usual pickup delay", pickupDelay(Items.RAW_IRON) == 10);
+        sweep();
+        make(Kind.PICKAXE, Map.of("magnet", 1));
+        set(AT, Blocks.IRON_ORE);
+        face(AT);
+        player.gameMode.destroyBlock(AT);
+        check("a drop with the Magnet chip has the short pickup delay", pickupDelay(Items.RAW_IRON) == 4);
+
+        sweep();
+        face(AT);
+        ItemStack rod = make(Kind.ROD, Map.of());
+        rod.getItem().use(level, player, InteractionHand.MAIN_HAND);
+        FishingHook bobber = player.fishing;
+        for (int i = 0; bobber != null && i < 3; i++) {
+            bobber.tick();
+        }
+        check("the bobber stays out while the Arc rod is held", bobber != null && !bobber.isRemoved());
+        if (bobber != null) {
+            bobber.discard();
+        }
+        int[] plain = catches(Map.of());
+        check("without Auto-smelt fish are caught raw (" + plain[0] + " raw, " + plain[1] + " cooked)", plain[0] > 0 && plain[1] == 0);
+        if (com.itmecasey.barelycore.api.compat.BarelyCoreMods.isLoaded("neoforge")) {
+            // known bug since 2026.12.1: the drops of NeoForge's ItemFishedEvent are a copy, so replacing them changes nothing
+            System.out.println("SELFTEST SKIP Auto-smelt cooks the catch: NeoForge's ItemFishedEvent cannot change the catch");
+        } else {
+            int[] smelted = catches(Map.of("auto_smelt", 1));
+            check("Auto-smelt cooks the catch (" + smelted[0] + " raw, " + smelted[1] + " cooked)", smelted[0] == 0 && smelted[1] > 0);
+        }
+
+        sweep();
+        var head = EntityTypes.ITEM_DISPLAY.create(level, EntitySpawnReason.TRIGGERED);
+        head.addTag(Grapple.TAG);
+        head.setPos(AT.getX() + 0.5, AT.getY(), AT.getZ() + 0.5);
+        level.addLegacyChunkEntities(java.util.stream.Stream.of(head));
+        check("a hook head saved to disk is not loaded back", level.getEntity(head.getUUID()) == null);
+        var other = EntityTypes.ITEM_DISPLAY.create(level, EntitySpawnReason.TRIGGERED);
+        other.setPos(AT.getX() + 0.5, AT.getY(), AT.getZ() + 0.5);
+        level.addLegacyChunkEntities(java.util.stream.Stream.of(other));
+        check("any other item display still loads", level.getEntity(other.getUUID()) == other);
+        other.discard();
+    }
+
+    /** Reels in 300 bites with a rod carrying these chips: how many raw and how many cooked cod and salmon came up. */
+    private static int[] catches(Map<String, Integer> chips) {
+        int[] out = new int[2];
+        ItemStack rod = make(Kind.ROD, chips);
+        face(AT);
+        for (int i = 0; i < 300; i++) {
+            FishingHook bobber = new FishingHook(player, level, 0, 0);
+            try {
+                var nibble = FishingHook.class.getDeclaredField("nibble");
+                nibble.setAccessible(true);
+                nibble.setInt(bobber, 10);
+            } catch (ReflectiveOperationException e) {
+                throw new IllegalStateException(e);
+            }
+            bobber.retrieve(rod);
+            player.fishing = null;
+            for (ItemEntity e : level.getEntitiesOfClass(ItemEntity.class, new AABB(AT).inflate(12))) {
+                ItemStack item = e.getItem();
+                if (item.is(Items.COD) || item.is(Items.SALMON)) {
+                    out[0]++;
+                } else if (item.is(Items.COOKED_COD) || item.is(Items.COOKED_SALMON)) {
+                    out[1]++;
+                }
+                e.discard();
+            }
+        }
+        return out;
+    }
+
+    private static int pickupDelay(Item item) {
+        for (ItemEntity e : level.getEntitiesOfClass(ItemEntity.class, new AABB(AT).inflate(12))) {
+            if (e.getItem().is(item)) {
+                try {
+                    var field = ItemEntity.class.getDeclaredField("pickupDelay");
+                    field.setAccessible(true);
+                    return field.getInt(e);
+                } catch (ReflectiveOperationException ex) {
+                    throw new IllegalStateException(ex);
+                }
+            }
+        }
+        return -1;
+    }
+
+    /**
+     * Calls an item hook through the interface the loader declares it on, so an answer proves the tool overrides it.
+     * Null if this loader has no hook of that name.
+     */
+    private static Object itemHook(Item item, String name, Object... args) {
+        java.util.Deque<Class<?>> open = new java.util.ArrayDeque<>();
+        for (Class<?> c = Item.class; c != null; c = c.getSuperclass()) {
+            java.util.Collections.addAll(open, c.getInterfaces());
+        }
+        while (!open.isEmpty()) {
+            Class<?> type = open.poll();
+            for (var method : type.getDeclaredMethods()) {
+                if (method.getName().equals(name) && method.getParameterCount() == args.length) {
+                    try {
+                        return method.invoke(item, args);
+                    } catch (ReflectiveOperationException e) {
+                        throw new IllegalStateException(e);
+                    }
+                }
+            }
+            java.util.Collections.addAll(open, type.getInterfaces());
+        }
+        return null;
     }
 
     /** Kitted and ModJS, when the run has them (-PkittedJar, -PmodjsJar). By reflection: neither is on the classpath otherwise. */
