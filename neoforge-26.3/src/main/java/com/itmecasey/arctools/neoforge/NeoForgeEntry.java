@@ -87,12 +87,8 @@ public final class NeoForgeEntry {
             }
             drop.setItem(stack);
             if (Gear.has(tool, "magnet")) {
-                ItemStack rest = stack.copy();
-                player.getInventory().add(rest);
-                if (rest.isEmpty()) {
-                    return true;
-                }
-                drop.setItem(rest);
+                // long enough to see it leave the block before it glides over
+                drop.setPickUpDelay(4);
             }
             return false;
         });

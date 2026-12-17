@@ -16,6 +16,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
@@ -188,7 +189,7 @@ public final class Mining {
             level.setBlock(at, planted, Block.UPDATE_ALL);
             for (ItemStack drop : drops) {
                 ItemStack kept = drop.isEmpty() || !Gear.keeps(stack, drop) ? ItemStack.EMPTY : drop;
-                if (!kept.isEmpty() && !(Gear.has(stack, "magnet") && player.getInventory().add(kept)) && !kept.isEmpty()) {
+                if (!kept.isEmpty()) {
                     Block.popResource(level, at, kept);
                 }
             }
@@ -202,12 +203,11 @@ public final class Mining {
         return InteractionResult.SUCCESS;
     }
 
-    /** How far the Magnet chip reaches for what is already lying around. */
+    /** How far the Magnet chip reaches. */
     private static final double MAGNET_REACH = 8;
 
     /**
-     * The Magnet chip on a held tool: brings nearby items and experience to the player. The drops of blocks the tool breaks
-     * never get this far; this is for what falls without the tool, such as leaves decaying, plants popping off and mob loot.
+     * One tick of the Magnet chip on a held tool: nearby items and experience glide to the player, who picks them up as usual.
      */
     public static void pull(ServerPlayer player, ItemStack stack) {
         if (player.isSpectator() || !player.isAlive() || !Gear.has(stack, "magnet") || Gear.energy(stack) < Gear.cost(stack)) {
@@ -223,11 +223,23 @@ public final class Mining {
             if (player.getInventory().getFreeSlot() < 0 && player.getInventory().getSlotWithRemainingSpace(item) < 0) {
                 continue;
             }
-            drop.setPos(player.position());
+            glide(drop, player);
         }
         for (ExperienceOrb orb : level.getEntitiesOfClass(ExperienceOrb.class, reach)) {
-            orb.setPos(player.position());
+            glide(orb, player);
         }
+    }
+
+    private static void glide(Entity entity, ServerPlayer player) {
+        Vec3 way = player.position().add(0, 0.6, 0).subtract(entity.position());
+        double distance = way.length();
+        if (distance < 0.3) {
+            return;
+        }
+        Vec3 step = way.scale(Math.min(distance, 0.25 + 0.04 * (MAGNET_REACH - Math.min(distance, MAGNET_REACH))) / distance);
+        // lift over a lip in the ground instead of pressing against it
+        entity.setDeltaMovement(entity.horizontalCollision ? new Vec3(step.x, 0.3, step.z) : step.add(0, 0.04, 0));
+        entity.syncVelocity = true;
     }
 
     public static ItemStack smelted(ServerLevel level, ItemStack drop) {

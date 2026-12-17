@@ -273,8 +273,8 @@ public final class SelfTest {
         set(AT, Blocks.IRON_ORE);
         face(AT);
         player.gameMode.destroyBlock(AT);
-        check("Auto-smelt and Magnet put an iron ingot in the inventory", player.getInventory().countItem(Items.IRON_INGOT) == 1);
-        check("nothing is left on the ground", lying(Items.RAW_IRON) == 0 && lying(Items.IRON_INGOT) == 0);
+        check("Auto-smelt and Magnet drop an iron ingot to glide over, not straight into the inventory",
+                lying(Items.IRON_INGOT) == 1 && lying(Items.RAW_IRON) == 0 && player.getInventory().countItem(Items.IRON_INGOT) == 0);
 
         sweep();
         pick = make(Kind.PICKAXE, Map.of());
@@ -336,15 +336,17 @@ public final class SelfTest {
         var orb = new net.minecraft.world.entity.ExperienceOrb(level, away.x, away.y, away.z, 3);
         level.addFreshEntity(orb);
         com.itmecasey.arctools.Mining.pull(player, axe);
-        check("without the Magnet chip nothing is pulled", drop.position().distanceTo(away) < 0.1 && orb.position().distanceTo(away) < 0.1);
+        check("without the Magnet chip nothing is pulled", drop.getDeltaMovement().lengthSqr() < 0.01 && orb.getDeltaMovement().lengthSqr() < 0.01);
         axe = make(Kind.AXE, Map.of("magnet", 1));
+        drop.setDeltaMovement(Vec3.ZERO);
+        orb.setDeltaMovement(Vec3.ZERO);
         com.itmecasey.arctools.Mining.pull(player, axe);
-        check("Magnet pulls an item the axe did not knock loose", drop.position().distanceTo(player.position()) < 0.1);
-        check("Magnet pulls experience orbs", orb.position().distanceTo(player.position()) < 0.1);
-        drop.setPos(away);
+        check("Magnet pulls an item the axe did not knock loose", drop.position().distanceTo(away) < 0.1 && drop.getDeltaMovement().x < -0.2);
+        check("Magnet pulls experience orbs", orb.position().distanceTo(away) < 0.1 && orb.getDeltaMovement().x < -0.2);
+        drop.setDeltaMovement(Vec3.ZERO);
         drop.setThrower(player);
         com.itmecasey.arctools.Mining.pull(player, axe);
-        check("Magnet leaves what the player threw away", drop.position().distanceTo(away) < 0.1);
+        check("Magnet leaves what the player threw away", drop.getDeltaMovement().lengthSqr() < 0.01);
         drop.discard();
         orb.discard();
     }
@@ -394,7 +396,7 @@ public final class SelfTest {
         hoe.useOn(use(AT.above(), Direction.UP));
         check("Harvest replants the area", level.getBlockState(AT.above()).is(Blocks.WHEAT) && !wheat.isMaxAge(level.getBlockState(AT.above()))
                 && !wheat.isMaxAge(level.getBlockState(AT.offset(1, 1, 1))));
-        check("Harvest with Magnet puts the wheat in the inventory", player.getInventory().countItem(Items.WHEAT) == 9);
+        check("Harvest with Magnet drops the wheat to glide over", lying(Items.WHEAT) == 9 && player.getInventory().countItem(Items.WHEAT) == 0);
     }
 
     private static void grapple() {

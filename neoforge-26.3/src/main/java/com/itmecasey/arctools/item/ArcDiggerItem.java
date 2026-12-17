@@ -76,9 +76,7 @@ public class ArcDiggerItem extends Item implements ArcHandheld {
         if (Gear.energy(stack) < Gear.cost(stack)) {
             Gear.ready(player, stack);
         }
-        if (level.getGameTime() % 5 == 0) {
-            Mining.pull(player, stack);
-        }
+        Mining.pull(player, stack);
     }
 
     @Override
