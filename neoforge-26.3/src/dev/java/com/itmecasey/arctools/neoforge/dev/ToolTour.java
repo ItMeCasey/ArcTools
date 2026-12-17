@@ -226,8 +226,18 @@ public final class ToolTour {
                     inventory.setItem(slot++, new ItemStack(ModContent.items().get(chip + "_upgrade"), ModContent.CHIPS.get(chip)));
                 }
             });
+            // the showcase: every tool with its chips on a pedestal, in front of the player
+            for (Kind kind : Kind.values()) {
+                int x = 6 - kind.ordinal() * 2;
+                command("setblock " + x + " " + g + " 8 minecraft:polished_blackstone");
+                command("summon minecraft:item_display " + (x + 0.5) + " " + (g + 1.9) + " 8.5 {Tags:[\"show" + kind.ordinal()
+                        + "\"],item_display:\"fixed\",billboard:\"vertical\",brightness:{sky:15,block:15},"
+                        + "transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[1.4f,1.4f,1.4f]}}");
+                command("item replace entity @e[type=minecraft:item_display,tag=show" + kind.ordinal()
+                        + ",limit=1] contents from entity @s hotbar." + kind.ordinal());
+            }
             // Assembly Table and Charging Station
-            command("setblock 2 " + g + " 3 arcdriller:assembly_table[facing=north]");
+            command("setblock 2" + g + " 3 arcdriller:assembly_table[facing=north]");
             command("setblock 4 " + g + " 3 arcdriller:charging_station[facing=north]");
             // trees to the east
             for (int i = 0; i < 4; i++) {
@@ -356,7 +366,79 @@ public final class ToolTour {
         });
     }
 
+    /** One phase of the play-world benchmark: what is in the hotbar, which slot is held, and whether the pedestals are there. */
+    private static void showPhase(String name, String hotbar, int slot) {
+        then(5, () -> {
+            onServer(player -> {
+                var inventory = player.getInventory();
+                inventory.clearContent();
+                if (hotbar.equals("tools")) {
+                    for (Kind kind : Kind.values()) {
+                        inventory.setItem(kind.ordinal(), make(player, kind, true));
+                    }
+                } else if (hotbar.equals("bare")) {
+                    for (Kind kind : Kind.values()) {
+                        inventory.setItem(kind.ordinal(), make(player, kind, false));
+                    }
+                } else if (hotbar.equals("vanilla")) {
+                    for (int i = 0; i < 7; i++) {
+                        inventory.setItem(i, new ItemStack(net.minecraft.world.item.Items.IRON_PICKAXE));
+                    }
+                }
+            });
+            command("tp @s 0.5 " + g + " 0.5 0 5");
+            Minecraft.getInstance().player.getInventory().setSelectedSlot(slot);
+        });
+        then(120, () -> {
+            frames = 0;
+            TIMES.clear();
+            since = lastFrame = System.nanoTime();
+        });
+        then(160, () -> {
+            double seconds = (System.nanoTime() - since) / 1e9;
+            var window = Minecraft.getInstance().getWindow();
+            System.out.printf("ARCTOOLS-SHOTS bench %-34s fps %6.0f   frame %6.2f ms   %dx%d%n", name, frames / seconds,
+                    1000 * seconds / Math.max(1, frames), window.getWidth(), window.getHeight());
+        });
+    }
+
+    private static void showPlan() {
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.client.event.RenderFrameEvent.Post.class,
+                event -> frames++);
+        then(1, () -> {
+            Minecraft.getInstance().options.framerateLimit().set(260);
+            Minecraft.getInstance().options.enableVsync().set(false);
+            Minecraft.getInstance().options.inactivityFpsLimit().set(net.minecraft.client.InactivityFpsLimit.MINIMIZED);
+        });
+        playPlan();
+        then(200, () -> { });
+        int lantern = Kind.LANTERN.ordinal();
+        showPhase("tools hotbar, lantern off held", "tools", lantern);
+        showPhase("tools hotbar, pickaxe held", "tools", Kind.PICKAXE.ordinal());
+        showPhase("tools hotbar, empty hand", "tools", 7);
+        showPhase("bare tools hotbar, empty hand", "bare", 7);
+        showPhase("vanilla hotbar, empty hand", "vanilla", 7);
+        showPhase("empty hotbar, empty hand", "none", 7);
+        then(1, () -> {
+            for (int i = 0; i < Kind.values().length; i++) {
+                command("item replace entity @e[type=minecraft:item_display,tag=show" + i + ",limit=1] contents with minecraft:iron_pickaxe");
+            }
+        });
+        showPhase("7 vanilla pickaxes on pedestals", "none", 7);
+        then(1, () -> command("kill @e[type=minecraft:item_display]"));
+        showPhase("no pedestals, empty hotbar", "none", 7);
+        showPhase("no pedestals, tools, lantern off", "tools", lantern);
+        then(10, () -> {
+            System.out.println("ARCTOOLS-SHOTS done");
+            Minecraft.getInstance().stop();
+        });
+    }
+
     private static void plan() {
+        if ("show".equals(System.getenv("ARCTOOLS_BENCH"))) {
+            showPlan();
+            return;
+        }
         if (System.getenv("ARCTOOLS_BENCH") != null) {
             benchPlan();
             return;

@@ -34,6 +34,8 @@ extra = f'set "ARCTOOLS_VIEWER={VIEWER}"&& ' if VIEWER else ""
 # "python client_tour.py bench" measures the lantern's frame cost instead
 if VIEWER == "bench":
     extra, VIEWER = 'set "ARCTOOLS_BENCH=1"&& ', ""
+if VIEWER == "show":
+    extra, VIEWER = 'set "ARCTOOLS_BENCH=show"&& ', ""
 mods = f" -PdevMods={VIEWER}" if VIEWER else ""
 if VIEWER == "bei":
     mods = f' "-PbeiJar={os.environ["ARCTOOLS_BEI_JAR"]}"'
