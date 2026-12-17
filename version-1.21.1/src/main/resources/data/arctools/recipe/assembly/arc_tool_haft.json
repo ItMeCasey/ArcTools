@@ -1,0 +1,28 @@
+{
+  "type": "arcdriller:assembly",
+  "category": "part",
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "minecraft:iron_ingot"
+      },
+      "count": 3
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:copper_ingot"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:leather"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "arctools:arc_tool_haft",
+    "count": 1
+  }
+}

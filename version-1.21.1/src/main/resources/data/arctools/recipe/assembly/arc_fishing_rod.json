@@ -1,0 +1,46 @@
+{
+  "type": "arcdriller:assembly",
+  "category": "drill",
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "arctools:arc_tool_head"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "arctools:arc_tool_haft"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "arcdriller:power_pack"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "arcdriller:control_board"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:string"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:fishing_rod"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "arctools:arc_fishing_rod",
+    "count": 1
+  }
+}

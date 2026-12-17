@@ -1,0 +1,126 @@
+{
+  "textures": {
+    "particle": "arctools:item/arc_grappling_hook_model"
+  },
+  "display": {
+    "gui": {
+      "rotation": [
+        57.6,
+        -40.3,
+        51.2
+      ],
+      "translation": [
+        0.22,
+        0.93,
+        0
+      ],
+      "scale": [
+        0.521,
+        0.521,
+        0.521
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        90.0,
+        -55.0,
+        90.0
+      ],
+      "translation": [
+        -0.19,
+        1.09,
+        0
+      ],
+      "scale": [
+        0.536,
+        0.536,
+        0.536
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.34,
+        0.34,
+        0.34
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        -1.0,
+        3.62,
+        -0.64
+      ],
+      "scale": [
+        0.36,
+        0.36,
+        0.36
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        -1.0,
+        3.62,
+        -0.64
+      ],
+      "scale": [
+        0.36,
+        0.36,
+        0.36
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0.0,
+        2.39,
+        -2.28
+      ],
+      "scale": [
+        0.42,
+        0.42,
+        0.42
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0.0,
+        2.39,
+        -2.28
+      ],
+      "scale": [
+        0.42,
+        0.42,
+        0.42
+      ]
+    }
+  }
+}

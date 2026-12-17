@@ -1,0 +1,22 @@
+{
+  "parent": "arctools:item/augment/arc_shovel/efficiency_1",
+  "display": {
+    "gui": {
+      "rotation": [
+        -18.4,
+        -11.4,
+        -93.8
+      ],
+      "translation": [
+        -0.69,
+        0.01,
+        0
+      ],
+      "scale": [
+        1.342,
+        1.342,
+        1.342
+      ]
+    }
+  }
+}
