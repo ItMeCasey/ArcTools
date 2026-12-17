@@ -7,7 +7,12 @@
       "barely-core",
       "arc-driller",
       "arc-effects"
-    ]
+    ],
+    "requires_by_loader": {
+      "fabric": [
+        "fabric-api"
+      ]
+    }
   },
   "selftest": {
     "task": "runServer",
@@ -17,6 +22,14 @@
     "env": {
       "MOD_SELFTEST": "1"
     },
-    "timeout": 600
+    "timeout": 600,
+    "modules": {
+      "forge-26.3": {
+        "task": "runGameTestServer"
+      },
+      "fabric-26.3": {
+        "task": "runSelfTest"
+      }
+    }
   }
 }
