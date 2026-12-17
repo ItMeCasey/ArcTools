@@ -335,6 +335,8 @@ public final class SelfTest {
         level.addFreshEntity(drop);
         var orb = new net.minecraft.world.entity.ExperienceOrb(level, away.x, away.y, away.z, 3);
         level.addFreshEntity(orb);
+        drop.setDeltaMovement(Vec3.ZERO);
+        orb.setDeltaMovement(Vec3.ZERO);
         com.itmecasey.arctools.Mining.pull(player, axe);
         check("without the Magnet chip nothing is pulled", drop.getDeltaMovement().lengthSqr() < 0.01 && orb.getDeltaMovement().lengthSqr() < 0.01);
         axe = make(Kind.AXE, Map.of("magnet", 1));
