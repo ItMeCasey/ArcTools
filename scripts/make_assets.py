@@ -188,7 +188,7 @@ FACE_QUADS = {
 }
 
 
-def picture(atlas, elements, view, behind=(), size=64, over=3):
+def picture(atlas, elements, view, behind=(), size=128, over=3):
     """Renders baked elements the way the inventory shows them (orthographic, through the gui display transform). Elements in
     {@code behind} hide what is behind them but are not drawn, which leaves a chip's parts alone as a layer over the tool."""
     big = size * over
