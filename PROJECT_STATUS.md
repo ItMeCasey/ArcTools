@@ -1,7 +1,7 @@
 # Project Status
 <!-- status-format: 1 -->
 Updated: 2026-12-16
-Summary: Arc Tools 2026.12.1 is released for NeoForge 26.3; 2026.12.2 is ported to all 17 builds and waits for CI, a client look and a release.
+Summary: Arc Tools 2026.12.1 is released for NeoForge 26.3; 2026.12.2 is ported to all 17 builds with CI green and waits for a client look and a release.
 Spend: ElevenLabs sound effects, about 18 credits
 
 ## Foundation
@@ -49,6 +49,6 @@ Spend: ElevenLabs sound effects, about 18 credits
 - [x] NeoForge, Forge and Fabric 26.1.2, 26.2 and 26.4: build and headless self test (w:4)
 - [x] NeoForge, Forge and Fabric 1.21.1: build and headless self test (w:3)
 - [x] Forge and Fabric 1.20.1: build and headless self test (w:3)
-- [ ] CI green on all 17 builds (w:1)
+- [x] CI green on all 17 builds (w:1)
 - [ ] Ported builds looked at in a client: models, dropped icons, fishing line, lantern glow, settings; the 26.4 bobber mixin has never run (w:3)
 - [ ] 2026.12.2 released (w:2)
