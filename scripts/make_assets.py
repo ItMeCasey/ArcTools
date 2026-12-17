@@ -107,7 +107,7 @@ def displays(name, elements):
     elif name == "arc_lantern":
         grip = [8, 27, 8]
         fp, tp = held([0, 25, 0], 0.26, grip, [0.5, 6.4, 0.0]), held([0, 0, 0], 0.34, grip, [0, 1.0, -0.5])
-        icon, fixed, bay, ground = gui_rotation(35, 22, 0), [0, 0, 0], [15, 35, 0], 0.3
+        icon, fixed, bay, ground = gui_rotation(45, 14, 0), [0, 0, 0], [15, 35, 0], 0.3
     else:
         grip = [8, -7, 8]
         front = name in ("arc_axe", "arc_hoe")
