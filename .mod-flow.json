@@ -1,5 +1,5 @@
 {
-  "stage": "curseforge",
+  "stage": "ci",
   "id": "arctools",
   "name": "Arc Tools",
   "repo": "ItMeCasey/ArcTools",
