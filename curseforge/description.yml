@@ -1,0 +1,79 @@
+folder: ArcTools
+name: Arc Tools
+discord: https://discord.gg/jususC7EXC
+wiki: https://itmecasey.com/wiki/arctools/
+summary: 'Seven powered tools: pickaxe, axe, shovel, hoe, grappling hook, fishing rod and lantern.'
+intro: 'Build them from parts, charge them, and fit them with upgrade chips the same way you upgrade the drill. They have no durability:
+  when the power is back, so are they.'
+sections:
+- header: tools
+  title: The tools
+  text: '- **Pickaxe:** area mining and whole ore veins.
+
+    - **Axe:** one log fells the tree.
+
+    - **Shovel:** digs and lays paths over an area.
+
+    - **Hoe:** tills, and harvests and replants a field in one click.
+
+    - **Grappling Hook:** pulls you to a block, or a mob or item to you.
+
+    - **Fishing Rod:** a plasma line that can cook the catch.
+
+    - **Lantern:** real light that follows you.'
+- header: how
+  title: How it works
+  text: '1. Build a Tool Head and a Tool Haft on Arc Driller''s Assembly Table, then the tool.
+
+    2. Charge it in the Charging Station.
+
+    3. Fit chips on the Upgrade tab.
+
+    4. Sneak and use the tool to set it up.'
+- header: chips
+  title: Chips
+  text: '| Chip | What it does | Fits |
+
+    |---|---|---|
+
+    | Speed | Works faster | All but the Lantern |
+
+    | Width, Height, Depth | A larger area | Pickaxe, Shovel, Hoe |
+
+    | Vein | Mines the connected ore | Pickaxe |
+
+    | Timber | Fells the connected logs | Axe |
+
+    | Harvest | Harvests and replants | Hoe |
+
+    | Magnet | Pulls items and experience to you | Pickaxe, Axe, Shovel, Hoe |
+
+    | Fortune, Silk Touch | Better drops, or the block itself | Most |
+
+    | Auto-smelt | Drops come out smelted | Pickaxe, Fishing Rod |
+
+    | Range | A longer line or a brighter light | Grappling Hook, Lantern |
+
+    | Capacity, Efficiency | More charge, less cost | All |'
+- header: compat
+  title: Compatibility
+  text: '- Requires [Arc Driller](https://www.curseforge.com/minecraft/mc-mods/arc-driller), [Arc Effects](https://www.curseforge.com/minecraft/mc-mods/arc-effects)
+    and [Barely Core](https://www.curseforge.com/minecraft/mc-mods/barely-core)
+
+    - Kitted, for a lantern slot
+
+    - BEI, JEI and REI
+
+    - ModJS scripting'
+faq:
+- - Will area mining break my chests and machines?
+  - No. Safe Mining is on until you switch it off.
+- - Can I mine a single block with a chipped tool?
+  - Yes, sneak while you mine.
+- - Can I use it in my modpack?
+  - Yes.
+series: Arc
+related:
+- ArcDriller
+- ArcRifle
+- ArcFarming

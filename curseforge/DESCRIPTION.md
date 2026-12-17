@@ -1,70 +1,49 @@
 ![Arc Tools](https://raw.githubusercontent.com/ItMeCasey/ArcTools/main/branding/banners/banner.png)
 
-[![Discord](https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white)](https://discord.gg/jususC7EXC) [![Wiki](https://img.shields.io/badge/Wiki-Read-2ea44f)](https://itmecasey.com/wiki/arctools/)
+[![Discord](https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white)](https://discord.gg/jususC7EXC) [![Wiki](https://img.shields.io/badge/Wiki-Read-2ea44f)](https://itmecasey.com/wiki/arctools/) [![GitHub](https://img.shields.io/badge/GitHub-Source-181717?logo=github&logoColor=white)](https://github.com/ItMeCasey/ArcTools)
 
-**Seven powered tools for Arc Driller: a pickaxe, axe, shovel, hoe, grappling hook, fishing rod and lantern.**
+**Seven powered tools: pickaxe, axe, shovel, hoe, grappling hook, fishing rod and lantern.**
 
-Build them from parts on the Assembly Table, charge them, and fit them with upgrade chips the same way you upgrade the drill.
+Build them from parts, charge them, and fit them with upgrade chips the same way you upgrade the drill. They have no durability: when the power is back, so are they.
 
 ![The tools](https://raw.githubusercontent.com/ItMeCasey/ArcTools/main/branding/banners/h_tools.png)
 
-![Every Arc tool fully upgraded](https://raw.githubusercontent.com/ItMeCasey/ArcTools/main/gallery/tools_upgraded.png)
-
-- **Arc Pickaxe:** mines an area with Width, Height and Depth, and a whole ore vein with Vein.
-- **Arc Axe:** with Timber, breaking one log fells the tree.
-- **Arc Shovel:** digs an area, and lays paths over an area.
-- **Arc Hoe:** tills an area. With Harvest, one click harvests a field of grown crops and replants it.
-- **Arc Grappling Hook:** cast and reel like a fishing rod. Hooked in a block it pulls you there, hooked on a mob or an item it pulls that to you.
-- **Arc Fishing Rod:** a plasma line, with Lure, Luck of the Sea and a cooked catch from its chips.
-- **Arc Lantern:** right-click to switch it on. Real light that follows you and reaches far past a torch, with a plasma glow in the color you choose.
-
-![Arc Grappling Hook](https://raw.githubusercontent.com/ItMeCasey/ArcTools/main/gallery/grappling_hook.png)
-
-![Arc Fishing Rod](https://raw.githubusercontent.com/ItMeCasey/ArcTools/main/gallery/fishing_rod.png)
-
-![Arc Lantern at night](https://raw.githubusercontent.com/ItMeCasey/ArcTools/main/gallery/lantern.png)
-
-![Features](https://raw.githubusercontent.com/ItMeCasey/ArcTools/main/branding/banners/h_features.png)
-
-- **FE powered:** charge them in Arc Driller's Charging Station or with any FE charger. A tool that runs low draws from the Battery Packs you carry.
-- **No durability:** they stop when the power is gone and work again when it is back.
-- **Chips you can see:** every fitted chip adds its own parts to the tool.
-- **Tool settings** (sneak and use): a color wheel for the plasma, volume, sliders that turn chips down, an item filter and Safe Mining.
-
-![Tool settings](https://raw.githubusercontent.com/ItMeCasey/ArcTools/main/gallery/settings.png)
+- **Pickaxe:** area mining and whole ore veins.
+- **Axe:** one log fells the tree.
+- **Shovel:** digs and lays paths over an area.
+- **Hoe:** tills, and harvests and replants a field in one click.
+- **Grappling Hook:** pulls you to a block, or a mob or item to you.
+- **Fishing Rod:** a plasma line that can cook the catch.
+- **Lantern:** real light that follows you.
 
 ![How it works](https://raw.githubusercontent.com/ItMeCasey/ArcTools/main/branding/banners/h_how.png)
 
-1. Build an Arc Tool Head and an Arc Tool Haft on Arc Driller's Assembly Table, then the tool.
+1. Build a Tool Head and a Tool Haft on Arc Driller's Assembly Table, then the tool.
 2. Charge it in the Charging Station.
-3. Build upgrade chips and fit them on the Upgrade tab. A stack of chips in a slot is that chip's level.
+3. Fit chips on the Upgrade tab.
 4. Sneak and use the tool to set it up.
-
-![Fitting chips on the Assembly Table](https://raw.githubusercontent.com/ItMeCasey/ArcTools/main/gallery/assembly_table.png)
 
 ![Chips](https://raw.githubusercontent.com/ItMeCasey/ArcTools/main/branding/banners/h_chips.png)
 
 | Chip | What it does | Fits |
 |---|---|---|
-| Speed | Digs, reels or bites faster | Pickaxe, Axe, Shovel, Hoe, Grappling Hook, Fishing Rod |
-| Width, Height | A larger area | Pickaxe, Shovel, Hoe |
-| Depth | A deeper cut | Pickaxe, Shovel |
+| Speed | Works faster | All but the Lantern |
+| Width, Height, Depth | A larger area | Pickaxe, Shovel, Hoe |
 | Vein | Mines the connected ore | Pickaxe |
 | Timber | Fells the connected logs | Axe |
-| Harvest | Harvests and replants grown crops | Hoe |
-| Magnet | Pulls nearby items and experience to you | Pickaxe, Axe, Shovel, Hoe |
-| Fortune | Fortune, or Luck of the Sea | Pickaxe, Axe, Shovel, Hoe, Fishing Rod |
-| Silk Touch | Blocks drop themselves | Pickaxe, Axe, Shovel, Hoe |
+| Harvest | Harvests and replants | Hoe |
+| Magnet | Pulls items and experience to you | Pickaxe, Axe, Shovel, Hoe |
+| Fortune, Silk Touch | Better drops, or the block itself | Most |
 | Auto-smelt | Drops come out smelted | Pickaxe, Fishing Rod |
-| Range | A longer line, or a brighter lantern | Grappling Hook, Lantern |
-| Capacity | Holds more energy | All |
-| Efficiency | Uses less energy | All |
+| Range | A longer line or a brighter light | Grappling Hook, Lantern |
+| Capacity, Efficiency | More charge, less cost | All |
 
 ![Compatibility](https://raw.githubusercontent.com/ItMeCasey/ArcTools/main/branding/banners/h_compat.png)
 
-Requires [Arc Driller](https://www.curseforge.com/minecraft/mc-mods/arc-driller), Arc Effects and [Barely Core](https://www.curseforge.com/minecraft/mc-mods/barely-core).
-
-Optional: a lantern slot with **Kitted**, recipes in **BEI**, **JEI** and **REI**, and an `ArcTools` global for **ModJS** scripts. All recipes are datapack JSON.
+- Requires [Arc Driller](https://www.curseforge.com/minecraft/mc-mods/arc-driller), [Arc Effects](https://www.curseforge.com/minecraft/mc-mods/arc-effects) and [Barely Core](https://www.curseforge.com/minecraft/mc-mods/barely-core)
+- Kitted, for a lantern slot
+- BEI, JEI and REI
+- ModJS scripting
 
 ![FAQ](https://raw.githubusercontent.com/ItMeCasey/ArcTools/main/branding/banners/h_faq.png)
 
@@ -72,10 +51,8 @@ Optional: a lantern slot with **Kitted**, recipes in **BEI**, **JEI** and **REI*
 
 **Can I mine a single block with a chipped tool?** Yes, sneak while you mine.
 
-**Can I turn a chip down without removing it?** Yes, on the tool's settings page.
+**Can I use it in my modpack?** Yes.
 
-**Does the lantern stop mobs spawning?** Yes, its light is real.
+![More Arc mods](https://raw.githubusercontent.com/ItMeCasey/ArcTools/main/branding/banners/h_more.png)
 
-**Wiki:** [itmecasey.com/wiki/arctools](https://itmecasey.com/wiki/arctools/)
-
-**Source and issues:** [github.com/ItMeCasey/ArcTools](https://github.com/ItMeCasey/ArcTools)
+<a href="https://www.curseforge.com/minecraft/mc-mods/arc-driller"><img src="https://raw.githubusercontent.com/ItMeCasey/ArcDriller/main/branding/thumbnail/thumbnail.png" alt="Arc Driller" width="230"></a>&nbsp;&nbsp;&nbsp;<a href="https://www.curseforge.com/minecraft/mc-mods/arc-weapons"><img src="https://raw.githubusercontent.com/ItMeCasey/ArcRifle/main/branding/thumbnail/thumbnail.png" alt="Arc Weapons" width="230"></a>&nbsp;&nbsp;&nbsp;<a href="https://www.curseforge.com/minecraft/mc-mods/arc-farming"><img src="https://raw.githubusercontent.com/ItMeCasey/ArcFarming/main/branding/thumbnail/thumbnail.png" alt="Arc Farming" width="230"></a>
