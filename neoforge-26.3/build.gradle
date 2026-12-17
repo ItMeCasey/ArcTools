@@ -18,6 +18,9 @@ sourceSets {
     main {
         java.srcDir '../common/src/main/java'
         java.srcDir '../version-26.3/src/main/java'
+        java.srcDir '../version-26.3/src/mixin/java'
+        // NeoForge has an event for entities loading from disk, so of the shared mixins it only takes the fishing catch
+        java.exclude '**/mixin/EntityLoadMixin.java'
         resources.srcDir '../common/src/main/resources'
         // The headless self test and the client tour only exist with -PdevTools; release jars never contain them.
         if (project.hasProperty('devTools')) {

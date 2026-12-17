@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
-// core-bypass: Core has no fishing catch event, and Forge's cannot change the catch: auto-smelt on the rod
+// core-bypass: Core has no fishing catch event, and the NeoForge and Forge events cannot change the catch: auto-smelt on the rod
 @Mixin(FishingHook.class)
 public abstract class FishingCatchMixin {
     @Redirect(method = "retrieve", at = @At(value = "INVOKE",

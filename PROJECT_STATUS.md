@@ -51,4 +51,4 @@ Spend: ElevenLabs sound effects, about 18 credits
 - [ ] 1.21.1 and 1.20.1 on all three loaders (w:5)
 
 ## Known bugs
-- [ ] NeoForge: Auto-smelt on the fishing rod does nothing, because ItemFishedEvent's drops are a read-only copy; Forge and Fabric use a mixin and work (w:1)
+- [x] NeoForge 26.3: Auto-smelt on the fishing rod did nothing in 2026.12.1; fixed for 2026.12.2 with the catch mixin, not released (w:1)

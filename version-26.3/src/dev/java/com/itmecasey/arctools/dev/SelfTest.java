@@ -213,13 +213,8 @@ public final class SelfTest {
         }
         int[] plain = catches(Map.of());
         check("without Auto-smelt fish are caught raw (" + plain[0] + " raw, " + plain[1] + " cooked)", plain[0] > 0 && plain[1] == 0);
-        if (com.itmecasey.barelycore.api.compat.BarelyCoreMods.isLoaded("neoforge")) {
-            // known bug since 2026.12.1: the drops of NeoForge's ItemFishedEvent are a copy, so replacing them changes nothing
-            System.out.println("SELFTEST SKIP Auto-smelt cooks the catch: NeoForge's ItemFishedEvent cannot change the catch");
-        } else {
-            int[] smelted = catches(Map.of("auto_smelt", 1));
-            check("Auto-smelt cooks the catch (" + smelted[0] + " raw, " + smelted[1] + " cooked)", smelted[0] == 0 && smelted[1] > 0);
-        }
+        int[] smelted = catches(Map.of("auto_smelt", 1));
+        check("Auto-smelt cooks the catch (" + smelted[0] + " raw, " + smelted[1] + " cooked)", smelted[0] == 0 && smelted[1] > 0);
 
         sweep();
         var head = EntityTypes.ITEM_DISPLAY.create(level, EntitySpawnReason.TRIGGERED);

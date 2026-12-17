@@ -19,14 +19,13 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
-import net.neoforged.neoforge.event.entity.player.ItemFishedEvent;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
 import net.neoforged.neoforge.transfer.energy.ItemAccessEnergyHandler;
 
 /**
  * NeoForge entry point. Registration, menus, events and the creative tab go through Barely Core in {@link ArcTools}; what is
- * left here has no Core counterpart: chip-sized energy, block drops, fishing catches, entities loading from disk and the
- * bobber's renderer.
+ * left here has no Core counterpart: chip-sized energy, block drops, entities loading from disk and the bobber's renderer.
+ * The fishing catch is a mixin, because the drops of NeoForge's fishing event are a copy.
  */
 @Mod(ModContent.MODID)
 public final class NeoForgeEntry {
@@ -35,8 +34,6 @@ public final class NeoForgeEntry {
         modBus.addListener(NeoForgeEntry::capabilities);
         // core-bypass: block drops have no Core event
         NeoForge.EVENT_BUS.addListener(NeoForgeEntry::drops);
-        // core-bypass: fishing catches have no Core event
-        NeoForge.EVENT_BUS.addListener(NeoForgeEntry::fished);
         // core-bypass: entities loading from disk have no Core event
         NeoForge.EVENT_BUS.addListener(NeoForgeEntry::joined);
         boolean client = FMLEnvironment.getDist() == Dist.CLIENT;
@@ -62,10 +59,6 @@ public final class NeoForgeEntry {
 
     private static void drops(BlockDropsEvent event) {
         event.getDrops().removeIf(drop -> !Drops.knockedLoose(event.getLevel(), event.getBreaker(), event.getTool(), drop));
-    }
-
-    private static void fished(ItemFishedEvent event) {
-        Drops.caught(event.getEntity(), event.getDrops());
     }
 
     private static void joined(EntityJoinLevelEvent event) {
