@@ -16,6 +16,8 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.ExperienceOrb;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -24,6 +26,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.Shapes;
 // core-bypass: NeoForge's common ore tag
@@ -197,6 +200,34 @@ public final class Mining {
             ToolScriptEvents.fire("harvest", player.getName().getString(), harvested);
         }
         return InteractionResult.SUCCESS;
+    }
+
+    /** How far the Magnet chip reaches for what is already lying around. */
+    private static final double MAGNET_REACH = 8;
+
+    /**
+     * The Magnet chip on a held tool: brings nearby items and experience to the player. The drops of blocks the tool breaks
+     * never get this far; this is for what falls without the tool, such as leaves decaying, plants popping off and mob loot.
+     */
+    public static void pull(ServerPlayer player, ItemStack stack) {
+        if (player.isSpectator() || !player.isAlive() || !Gear.has(stack, "magnet") || Gear.energy(stack) < Gear.cost(stack)) {
+            return;
+        }
+        ServerLevel level = player.level();
+        AABB reach = player.getBoundingBox().inflate(MAGNET_REACH);
+        for (ItemEntity drop : level.getEntitiesOfClass(ItemEntity.class, reach)) {
+            ItemStack item = drop.getItem();
+            if (!drop.isAlive() || drop.hasPickUpDelay() || drop.getOwner() == player || !Gear.keeps(stack, item)) {
+                continue;
+            }
+            if (player.getInventory().getFreeSlot() < 0 && player.getInventory().getSlotWithRemainingSpace(item) < 0) {
+                continue;
+            }
+            drop.setPos(player.position());
+        }
+        for (ExperienceOrb orb : level.getEntitiesOfClass(ExperienceOrb.class, reach)) {
+            orb.setPos(player.position());
+        }
     }
 
     public static ItemStack smelted(ServerLevel level, ItemStack drop) {

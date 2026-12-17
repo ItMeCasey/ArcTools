@@ -322,6 +322,31 @@ public final class SelfTest {
         set(AT, Blocks.OAK_LOG);
         axe.useOn(use(AT, Direction.NORTH));
         check("the axe strips a log", level.getBlockState(AT).is(Blocks.STRIPPED_OAK_LOG));
+        magnet();
+    }
+
+    private static void magnet() {
+        sweep();
+        ItemStack axe = make(Kind.AXE, Map.of());
+        face(AT);
+        Vec3 away = player.position().add(5, 0, 0);
+        var drop = new net.minecraft.world.entity.item.ItemEntity(level, away.x, away.y, away.z, new ItemStack(Items.OAK_SAPLING));
+        drop.setNoPickUpDelay();
+        level.addFreshEntity(drop);
+        var orb = new net.minecraft.world.entity.ExperienceOrb(level, away.x, away.y, away.z, 3);
+        level.addFreshEntity(orb);
+        com.itmecasey.arctools.Mining.pull(player, axe);
+        check("without the Magnet chip nothing is pulled", drop.position().distanceTo(away) < 0.1 && orb.position().distanceTo(away) < 0.1);
+        axe = make(Kind.AXE, Map.of("magnet", 1));
+        com.itmecasey.arctools.Mining.pull(player, axe);
+        check("Magnet pulls an item the axe did not knock loose", drop.position().distanceTo(player.position()) < 0.1);
+        check("Magnet pulls experience orbs", orb.position().distanceTo(player.position()) < 0.1);
+        drop.setPos(away);
+        drop.setThrower(player);
+        com.itmecasey.arctools.Mining.pull(player, axe);
+        check("Magnet leaves what the player threw away", drop.position().distanceTo(away) < 0.1);
+        drop.discard();
+        orb.discard();
     }
 
     private static UseOnContext use(BlockPos pos, Direction side) {

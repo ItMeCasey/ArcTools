@@ -70,8 +70,14 @@ public class ArcDiggerItem extends Item implements ArcHandheld {
     /** A held tool that has run dry tops itself up from battery packs, so it can start digging again. */
     @Override
     public void inventoryTick(ItemStack stack, ServerLevel level, Entity owner, EquipmentSlot slot) {
-        if (slot == EquipmentSlot.MAINHAND && owner instanceof ServerPlayer player && Gear.energy(stack) < Gear.cost(stack)) {
+        if (slot != EquipmentSlot.MAINHAND || !(owner instanceof ServerPlayer player)) {
+            return;
+        }
+        if (Gear.energy(stack) < Gear.cost(stack)) {
             Gear.ready(player, stack);
+        }
+        if (level.getGameTime() % 5 == 0) {
+            Mining.pull(player, stack);
         }
     }
 
