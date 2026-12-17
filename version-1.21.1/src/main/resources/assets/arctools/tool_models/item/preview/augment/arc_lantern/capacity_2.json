@@ -1,0 +1,22 @@
+{
+  "parent": "arctools:item/augment/arc_lantern/capacity_2",
+  "display": {
+    "gui": {
+      "rotation": [
+        15,
+        35,
+        0
+      ],
+      "translation": [
+        0.0,
+        -8.27,
+        0
+      ],
+      "scale": [
+        1.57,
+        1.57,
+        1.57
+      ]
+    }
+  }
+}

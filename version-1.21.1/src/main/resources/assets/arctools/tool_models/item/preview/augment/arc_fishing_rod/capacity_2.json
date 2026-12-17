@@ -1,0 +1,22 @@
+{
+  "parent": "arctools:item/augment/arc_fishing_rod/capacity_2",
+  "display": {
+    "gui": {
+      "rotation": [
+        -18.4,
+        -11.4,
+        -93.8
+      ],
+      "translation": [
+        -0.01,
+        4.24,
+        0
+      ],
+      "scale": [
+        1.301,
+        1.301,
+        1.301
+      ]
+    }
+  }
+}
