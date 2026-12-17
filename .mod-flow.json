@@ -1,8 +1,12 @@
 {
-  "stage": "tested",
+  "stage": "played",
   "id": "arctools",
   "name": "Arc Tools",
   "repo": "ItMeCasey/ArcTools",
   "tested_commit": "0e1249d8514f84d5e3cd9eb800aadaac8947bd23",
-  "smoked_commit": "0e1249d8514f84d5e3cd9eb800aadaac8947bd23"
+  "smoked_commit": "0e1249d8514f84d5e3cd9eb800aadaac8947bd23",
+  "played": {
+    "date": "2026-12-16",
+    "quote": "It's good, approve it"
+  }
 }
