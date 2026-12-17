@@ -6,7 +6,7 @@ Build them from parts on the Assembly Table, charge them, and fit them with upgr
 
 ![The tools](https://raw.githubusercontent.com/ItMeCasey/ArcTools/main/branding/banners/h_tools.png)
 
-![Arc Pickaxe with every chip fitted](https://raw.githubusercontent.com/ItMeCasey/ArcTools/main/gallery/pickaxe_upgraded.png)
+![Every Arc tool fully upgraded](https://raw.githubusercontent.com/ItMeCasey/ArcTools/main/gallery/tools_upgraded.png)
 
 - **Arc Pickaxe:** mines an area with Width, Height and Depth, and a whole ore vein with Vein.
 - **Arc Axe:** with Timber, breaking one log fells the tree.
@@ -50,7 +50,7 @@ Build them from parts on the Assembly Table, charge them, and fit them with upgr
 | Vein | Mines the connected ore | Pickaxe |
 | Timber | Fells the connected logs | Axe |
 | Harvest | Harvests and replants grown crops | Hoe |
-| Magnet | Drops go straight to your inventory | Pickaxe, Axe, Shovel, Hoe |
+| Magnet | Pulls nearby items and experience to you | Pickaxe, Axe, Shovel, Hoe |
 | Fortune | Fortune, or Luck of the Sea | Pickaxe, Axe, Shovel, Hoe, Fishing Rod |
 | Silk Touch | Blocks drop themselves | Pickaxe, Axe, Shovel, Hoe |
 | Auto-smelt | Drops come out smelted | Pickaxe, Fishing Rod |
