@@ -2,7 +2,7 @@
 
 | Field | CurseForge |
 |---|---|
-| Project ID | not created yet |
+| Project ID | 1881070 |
 | Name | Arc Tools |
 | Slug / URL | `arc-tools` |
 | Mod id | `arctools` |
