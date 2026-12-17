@@ -1,4 +1,4 @@
-package com.itmecasey.arctools.neoforge.dev;
+package com.itmecasey.arctools.dev;
 
 import com.itmecasey.arcdriller.Augments;
 import com.itmecasey.arcdriller.item.ArcDrillItem;

@@ -2,54 +2,54 @@ package com.itmecasey.arctools.item;
 
 import com.itmecasey.arctools.Gear;
 import com.itmecasey.arctools.Kind;
+import com.itmecasey.arctools.ModContent;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.function.Consumer;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.FishingRodItem;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.Level;
 
-/** A vanilla fishing rod that pays FE for each cast. */
-public class ArcRodItem extends FishingRodItem implements ArcHandheld {
-    public ArcRodItem(Properties properties) {
+/** Lights the way from a hand or from Kitted's lantern slot. The light itself is {@link com.itmecasey.arctools.Lanterns}. */
+public class ArcLanternItem extends Item implements ArcHandheld {
+    public ArcLanternItem(Properties properties) {
         super(properties);
     }
 
     @Override
     public Kind kind() {
-        return Kind.ROD;
+        return Kind.LANTERN;
     }
 
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
-        ItemStack stack = player.getItemInHand(hand);
-        if (player.fishing == null) {
-            InteractionResult settings = ArcHandheld.settings(level, player);
-            if (settings != null) {
-                return settings;
-            }
-            if (!Gear.ready(player, stack)) {
-                return InteractionResult.FAIL;
-            }
-            if (level instanceof ServerLevel server) {
-                Gear.spend(player, stack);
-                Gear.sound(server, player.position(), stack, "cast");
-            }
-        } else if (level instanceof ServerLevel server) {
-            Gear.sound(server, player.position(), stack, "reel");
+        InteractionResult settings = ArcHandheld.settings(level, player);
+        if (settings != null) {
+            return settings;
         }
-        return super.use(level, player, hand);
+        if (!level.isClientSide()) {
+            ItemStack stack = player.getItemInHand(hand);
+            Map<String, Integer> next = new HashMap<>(stack.getOrDefault(ModContent.SETTINGS, Map.of()));
+            next.put("on", Gear.lit(stack) ? 0 : 1);
+            stack.set(ModContent.SETTINGS, Map.copyOf(next));
+        }
+        return InteractionResult.CONSUME;
     }
 
-    // core-bypass: NeoForge's item hook for the re-equip animation; Core has no counterpart
-    @Override
+    // core-bypass: NeoForge's and Forge's item hook for the re-equip animation; Core has no counterpart. No @Override: Fabric has the one below.
     public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
         return slotChanged || oldStack.getItem() != newStack.getItem();
+    }
+
+    // core-bypass: Fabric's item hook for the same thing; the other loaders never call it
+    public boolean allowComponentsUpdateAnimation(Player player, InteractionHand hand, ItemStack oldStack, ItemStack newStack) {
+        return false;
     }
 
     @Override

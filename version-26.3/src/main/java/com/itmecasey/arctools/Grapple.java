@@ -61,6 +61,11 @@ public final class Grapple {
     private Grapple() {
     }
 
+    /** Whether an entity coming off the disk is a hook head, saved by a server that stopped badly, and is not to be loaded. */
+    public static boolean stale(Entity entity) {
+        return entity.entityTags().contains(TAG);
+    }
+
     public static boolean out(ServerPlayer player) {
         return HOOKS.containsKey(player.getUUID());
     }

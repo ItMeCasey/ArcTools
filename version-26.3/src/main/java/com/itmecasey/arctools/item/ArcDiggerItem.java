@@ -121,16 +121,24 @@ public class ArcDiggerItem extends Item implements ArcHandheld {
         return settings != null ? settings : super.use(level, player, hand);
     }
 
-    // core-bypass: NeoForge's item hook for the re-equip animation; Core has no counterpart
-    @Override
+    // core-bypass: NeoForge's and Forge's item hook for the re-equip animation; Core has no counterpart. No @Override: Fabric has the one below.
     public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
         return slotChanged || oldStack.getItem() != newStack.getItem();
     }
 
-    // core-bypass: NeoForge's item hook for resetting a dig when the held stack changes; Core has no counterpart
-    @Override
+    // core-bypass: Fabric's item hook for the same thing; the other loaders never call it
+    public boolean allowComponentsUpdateAnimation(Player player, InteractionHand hand, ItemStack oldStack, ItemStack newStack) {
+        return false;
+    }
+
+    // core-bypass: NeoForge's and Forge's item hook for resetting a dig when the held stack changes; Core has no counterpart
     public boolean shouldCauseBlockBreakReset(ItemStack oldStack, ItemStack newStack) {
         return oldStack.getItem() != newStack.getItem();
+    }
+
+    // core-bypass: Fabric's item hook for the same thing; the other loaders never call it
+    public boolean allowContinuingBlockBreaking(Player player, ItemStack oldStack, ItemStack newStack) {
+        return oldStack.getItem() == newStack.getItem();
     }
 
     @Override

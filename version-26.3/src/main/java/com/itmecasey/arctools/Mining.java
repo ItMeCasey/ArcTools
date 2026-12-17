@@ -14,7 +14,10 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.ExperienceOrb;
@@ -30,11 +33,11 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.Shapes;
-// core-bypass: NeoForge's common ore tag
-import net.neoforged.neoforge.common.Tags;
 
 /** What happens around the block a tool works on: the cut, veins, trees, harvesting and what becomes of the drops. */
 public final class Mining {
+    /** The ore tag all three loaders share. */
+    private static final TagKey<Block> ORES = TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("c", "ores"));
     /** True while the blocks after the first are being broken, so they do not start cuts of their own. */
     private static boolean running;
 
@@ -50,7 +53,7 @@ public final class Mining {
         Kind kind = Gear.kind(stack);
         List<BlockPos> more;
         String event;
-        if (kind == Kind.PICKAXE && Gear.vein(stack) > 0 && state.is(Tags.Blocks.ORES)) {
+        if (kind == Kind.PICKAXE && Gear.vein(stack) > 0 && state.is(ORES)) {
             more = connected(level, pos, other -> other.is(state.getBlock()), Gear.vein(stack));
             event = "vein";
         } else if (kind == Kind.AXE && Gear.timber(stack) > 0 && state.is(BlockTags.LOGS)) {

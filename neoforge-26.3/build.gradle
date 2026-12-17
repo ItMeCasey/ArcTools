@@ -17,9 +17,11 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 sourceSets {
     main {
         java.srcDir '../common/src/main/java'
+        java.srcDir '../version-26.3/src/main/java'
         resources.srcDir '../common/src/main/resources'
-        // The headless self test only exists with -PdevTools; release jars never contain it.
+        // The headless self test and the client tour only exist with -PdevTools; release jars never contain them.
         if (project.hasProperty('devTools')) {
+            java.srcDir '../version-26.3/src/dev/java'
             java.srcDir 'src/dev/java'
         }
     }
@@ -101,6 +103,7 @@ var generateModMetadata = tasks.register('generateModMetadata', ProcessResources
     var replaceProperties = [
         minecraft_version_range: minecraft_version_range, neo_version_range: neo_version_range,
         loader_version_range: loader_version_range, barelycore_version: barelycore_version,
+        arcdriller_version: arcdriller_version, arceffects_version: arceffects_version,
         mod_id: mod_id, mod_name: mod_name, mod_license: mod_license, mod_version: mod_version,
         mod_authors: mod_authors, mod_description: mod_description,
     ]
