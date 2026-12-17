@@ -1,0 +1,46 @@
+{
+  "type": "arcdriller:assembly",
+  "category": "drill",
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "arctools:arc_tool_head"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "arcdriller:power_pack"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "arcdriller:control_board"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:glass"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:glowstone"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:lantern"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "arctools:arc_lantern",
+    "count": 1
+  }
+}

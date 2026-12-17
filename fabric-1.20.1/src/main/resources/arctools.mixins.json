@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "package": "com.itmecasey.arctools.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": ["BlockDropsMixin", "EntityLoadMixin", "FishingCatchMixin", "FishingRodHeldMixin", "ItemEntityThrowerAccessor"],
+  "client": ["ItemRendererMixin"],
+  "injectors": {"defaultRequire": 1}
+}

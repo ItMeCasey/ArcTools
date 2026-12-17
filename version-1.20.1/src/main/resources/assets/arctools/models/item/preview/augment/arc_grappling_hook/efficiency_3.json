@@ -1,0 +1,22 @@
+{
+  "parent": "arctools:item/augment/arc_grappling_hook/efficiency_3",
+  "display": {
+    "gui": {
+      "rotation": [
+        20,
+        -65,
+        0
+      ],
+      "translation": [
+        -2.09,
+        6.18,
+        0
+      ],
+      "scale": [
+        2.058,
+        2.058,
+        2.058
+      ]
+    }
+  }
+}

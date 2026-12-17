@@ -21,7 +21,7 @@ public final class ToolRules {
     }
 
     static int tier(Map<String, Integer> fitted, String chip) {
-        return Math.clamp(fitted.getOrDefault(chip, 0), 0, 5);
+        return Math.min(5, Math.max(0, fitted.getOrDefault(chip, 0))); // not Math.clamp: the 1.20.1 builds are Java 17
     }
 
     /** The most logs Timber fells besides the one broken. */

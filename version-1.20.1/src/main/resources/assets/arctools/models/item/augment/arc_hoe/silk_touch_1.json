@@ -1,0 +1,277 @@
+{
+  "textures": {
+    "atlas": "arctools:item/arc_hoe_model",
+    "particle": "arctools:item/arc_hoe_model"
+  },
+  "elements": [
+    {
+      "from": [
+        5.8,
+        14.417,
+        6.46
+      ],
+      "to": [
+        10.2,
+        15.25,
+        9.54
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.875,
+            7.4375,
+            3.0,
+            7.6875
+          ],
+          "texture": "#atlas",
+          "tintindex": 1001
+        },
+        "south": {
+          "uv": [
+            1.875,
+            7.4375,
+            3.0,
+            7.6875
+          ],
+          "texture": "#atlas",
+          "tintindex": 1001
+        },
+        "east": {
+          "uv": [
+            6.75,
+            7.4375,
+            7.5625,
+            7.6875
+          ],
+          "texture": "#atlas",
+          "tintindex": 1001
+        },
+        "west": {
+          "uv": [
+            6.75,
+            7.4375,
+            7.5625,
+            7.6875
+          ],
+          "texture": "#atlas",
+          "tintindex": 1001
+        },
+        "up": {
+          "uv": [
+            4.75,
+            5.375,
+            5.875,
+            6.1875
+          ],
+          "texture": "#atlas",
+          "tintindex": 1001
+        },
+        "down": {
+          "uv": [
+            4.75,
+            5.375,
+            5.875,
+            6.1875
+          ],
+          "texture": "#atlas",
+          "tintindex": 1001
+        }
+      }
+    },
+    {
+      "from": [
+        6.46,
+        14.437,
+        5.8
+      ],
+      "to": [
+        9.54,
+        15.23,
+        10.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.75,
+            7.4375,
+            7.5625,
+            7.6875
+          ],
+          "texture": "#atlas",
+          "tintindex": 1001
+        },
+        "south": {
+          "uv": [
+            6.75,
+            7.4375,
+            7.5625,
+            7.6875
+          ],
+          "texture": "#atlas",
+          "tintindex": 1001
+        },
+        "east": {
+          "uv": [
+            1.875,
+            7.4375,
+            3.0,
+            7.6875
+          ],
+          "texture": "#atlas",
+          "tintindex": 1001
+        },
+        "west": {
+          "uv": [
+            1.875,
+            7.4375,
+            3.0,
+            7.6875
+          ],
+          "texture": "#atlas",
+          "tintindex": 1001
+        },
+        "up": {
+          "uv": [
+            11.8125,
+            0.0,
+            12.625,
+            1.125
+          ],
+          "texture": "#atlas",
+          "tintindex": 1001
+        },
+        "down": {
+          "uv": [
+            11.8125,
+            0.0,
+            12.625,
+            1.125
+          ],
+          "texture": "#atlas",
+          "tintindex": 1001
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        -0.0,
+        0.0,
+        -45.0
+      ],
+      "translation": [
+        -1.09,
+        0.35,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        -0.0,
+        0.0,
+        -45.0
+      ],
+      "translation": [
+        -1.06,
+        0.34,
+        0
+      ],
+      "scale": [
+        0.388,
+        0.388,
+        0.388
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.27,
+        0.27,
+        0.27
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        -20,
+        100,
+        -8
+      ],
+      "translation": [
+        0.38,
+        5.81,
+        0.02
+      ],
+      "scale": [
+        0.34,
+        0.34,
+        0.34
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        -20,
+        100,
+        -8
+      ],
+      "translation": [
+        0.38,
+        5.81,
+        0.02
+      ],
+      "scale": [
+        0.34,
+        0.34,
+        0.34
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        -10,
+        90,
+        0
+      ],
+      "translation": [
+        0.0,
+        8.39,
+        -1.9
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        -10,
+        90,
+        0
+      ],
+      "translation": [
+        0.0,
+        8.39,
+        -1.9
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    }
+  }
+}
