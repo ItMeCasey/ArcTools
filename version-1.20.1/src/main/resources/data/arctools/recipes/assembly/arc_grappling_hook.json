@@ -1,0 +1,46 @@
+{
+  "type": "arcdriller:assembly",
+  "category": "drill",
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "arctools:arc_tool_head"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "arcdriller:grip_assembly"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "arcdriller:power_pack"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "arcdriller:control_board"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:chain"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:tripwire_hook"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "arctools:arc_grappling_hook",
+    "count": 1
+  }
+}

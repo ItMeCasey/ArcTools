@@ -1,0 +1,134 @@
+// Every plugin and library version here is exact. No ranges, no snapshots; a new plugin version is mirrored to our Maven first.
+plugins {
+    id 'java-library'
+    id 'idea'
+    id 'net.minecraftforge.gradle' version '6.0.54'
+    id 'org.spongepowered.mixin' version '0.7.38'
+}
+
+base.archivesName = "${mod_id}-forge-mc${minecraft_version}"
+version = mod_version
+group = mod_group
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+sourceSets {
+    main {
+        java.srcDir '../common/src/main/java'
+        java.srcDir '../version-1.20.1/src/main/java'
+        java.srcDir '../version-1.20.1/src/mixin/java'
+        // common's resources are in the 26.x formats; these are made from them by scripts/make_assets_1_20_1.py
+        resources.srcDir '../version-1.20.1/src/main/resources'
+        // The headless self test only exists with -PdevTools; release jars never contain it.
+        if (project.hasProperty('devTools')) {
+            java.srcDir '../version-1.20.1/src/dev/java'
+        }
+    }
+    test {
+        java.srcDir '../common/src/test/java'
+    }
+}
+
+// Dev runs find the mod in one directory, so keep resources next to the compiled classes.
+sourceSets.main.output.resourcesDir = sourceSets.main.java.destinationDirectory.get().asFile
+
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+    copyIdeResources = true
+    runs {
+        configureEach {
+            workingDirectory project.file('run')
+            property 'eventbus.api.strictRuntimeChecks', 'true'
+            // Arc Effects ships a mixin refmap with SRG names; this maps it to the dev names.
+            property 'mixin.env.remapRefMap', 'true'
+            property 'mixin.env.refMapRemappingFile', "${projectDir}/build/createSrgToMcp/output.srg"
+            mods {
+                "${mod_id}" {
+                    source sourceSets.main
+                }
+            }
+        }
+        client {
+        }
+        gameTestServer {
+            // 1.20.1's game test server will not start without a test; the self test adds one that only keeps it running
+            property 'arctools.gametest', 'true'
+        }
+        server {
+            args '--nogui'
+        }
+    }
+}
+
+mixin {
+    add sourceSets.main, 'arctools.refmap.json'
+    config 'arctools.mixins.json'
+}
+
+def imcUser = System.getenv('IMC_MAVEN_USER') ?: project.findProperty('imcMavenUser')
+def imcPass = System.getenv('IMC_MAVEN_PASSWORD') ?: project.findProperty('imcMavenPassword')
+repositories {
+    mavenCentral()
+    maven { name = 'Forge'; url = 'https://maven.minecraftforge.net' }
+    if (imcUser && imcPass) {
+        maven {
+            name = 'ItMeCasey Maven'
+            url = 'https://itmecasey.com/maven'
+            credentials { username = imcUser; password = imcPass }
+            content { includeGroup 'com.itmecasey' }
+        }
+    }
+}
+
+configurations {
+    localRuntime
+    runtimeClasspath.extendsFrom localRuntime
+}
+
+dependencies {
+    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+    implementation fg.deobf("com.itmecasey:barelycore:${minecraft_version}-forge-${barelycore_version}")
+    implementation fg.deobf("com.itmecasey:arcdriller:${minecraft_version}-forge-${arcdriller_version}")
+    implementation fg.deobf("com.itmecasey:arceffects:${minecraft_version}-forge-${arceffects_version}")
+    // Kitted is optional: compiled against, never required
+    compileOnly fg.deobf("com.itmecasey:kitted-api:${minecraft_version}-forge-${kitted_version}")
+    // other optional mods in a dev run, from a jar: -PmodjsJar=<path> -PkittedJar=<path>
+    if (project.hasProperty('modjsJar')) localRuntime files(project.property('modjsJar'))
+    if (project.hasProperty('kittedJar')) localRuntime files(project.property('kittedJar'))
+    testImplementation platform('org.junit:junit-bom:5.11.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+tasks.withType(Test).configureEach {
+    useJUnitPlatform()
+}
+
+// Forge finds mixins by this manifest entry; without it none of them load. The jar that ships is the reobfuscated one.
+tasks.named('jar', Jar) {
+    manifest { attributes('MixinConfigs': 'arctools.mixins.json') }
+    finalizedBy 'reobfJar'
+}
+
+// Forge jars need the pack.mcmeta, or none of the mod's assets or data load.
+var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
+    var replaceProperties = [
+        minecraft_version_range: minecraft_version_range, forge_version_range: forge_version_range,
+        barelycore_version: barelycore_version, arcdriller_version: arcdriller_version, arceffects_version: arceffects_version,
+        kitted_version: kitted_version,
+        mod_id: mod_id, mod_name: mod_name, mod_license: mod_license, mod_version: mod_version,
+        mod_authors: mod_authors, mod_description: mod_description,
+    ]
+    inputs.properties replaceProperties
+    expand replaceProperties
+    from 'src/main/templates'
+    into 'build/generated/sources/modMetadata'
+}
+sourceSets.main.resources.srcDir generateModMetadata
+
+tasks.named('processResources') { duplicatesStrategy = DuplicatesStrategy.EXCLUDE }

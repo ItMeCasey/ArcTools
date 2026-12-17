@@ -1,0 +1,22 @@
+{
+  "parent": "arctools:item/augment/arc_pickaxe/width_4",
+  "display": {
+    "gui": {
+      "rotation": [
+        -18.4,
+        -11.4,
+        -93.8
+      ],
+      "translation": [
+        2.92,
+        0.01,
+        0
+      ],
+      "scale": [
+        1.415,
+        1.415,
+        1.415
+      ]
+    }
+  }
+}

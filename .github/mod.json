@@ -24,6 +24,12 @@
     },
     "timeout": 600,
     "modules": {
+      "forge-1.20.1": {
+        "task": "runGameTestServer"
+      },
+      "fabric-1.20.1": {
+        "task": "runSelfTest"
+      },
       "forge-26.3": {
         "task": "runGameTestServer"
       },

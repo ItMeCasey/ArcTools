@@ -1,0 +1,74 @@
+{
+  "cast": {
+    "subtitle": "subtitles.arctools.cast",
+    "sounds": [
+      {
+        "name": "arctools:cast",
+        "volume": 0.6
+      }
+    ]
+  },
+  "reel": {
+    "subtitle": "subtitles.arctools.reel",
+    "sounds": [
+      {
+        "name": "arctools:reel",
+        "volume": 0.6
+      }
+    ]
+  },
+  "hook": {
+    "subtitle": "subtitles.arctools.hook",
+    "sounds": [
+      {
+        "name": "arctools:hook",
+        "volume": 0.6
+      }
+    ]
+  },
+  "fell": {
+    "subtitle": "subtitles.arctools.fell",
+    "sounds": [
+      {
+        "name": "arctools:fell",
+        "volume": 0.6
+      }
+    ]
+  },
+  "vein": {
+    "subtitle": "subtitles.arctools.vein",
+    "sounds": [
+      {
+        "name": "arctools:vein",
+        "volume": 0.6
+      }
+    ]
+  },
+  "harvest": {
+    "subtitle": "subtitles.arctools.harvest",
+    "sounds": [
+      {
+        "name": "arctools:harvest",
+        "volume": 0.6
+      }
+    ]
+  },
+  "lantern_on": {
+    "subtitle": "subtitles.arctools.lantern_on",
+    "sounds": [
+      {
+        "name": "arctools:lantern_on",
+        "volume": 0.6
+      }
+    ]
+  },
+  "lantern_off": {
+    "subtitle": "subtitles.arctools.lantern_off",
+    "sounds": [
+      {
+        "name": "arctools:lantern_off",
+        "volume": 0.6
+      }
+    ]
+  }
+}
