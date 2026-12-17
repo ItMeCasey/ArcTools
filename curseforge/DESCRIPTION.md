@@ -74,4 +74,6 @@ Optional: a lantern slot with **Kitted**, recipes in **BEI**, **JEI** and **REI*
 
 **Does the lantern stop mobs spawning?** Yes, its light is real.
 
+**Wiki:** [itmecasey.com/wiki/arctools](https://itmecasey.com/wiki/arctools/)
+
 **Source and issues:** [github.com/ItMeCasey/ArcTools](https://github.com/ItMeCasey/ArcTools)

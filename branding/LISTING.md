@@ -14,7 +14,7 @@
 | Optional dependencies | Kitted |
 | License | MIT |
 | Source / Issues | https://github.com/ItMeCasey/ArcTools and `/issues` |
-| Wiki | https://itmecasey.com/wiki/arctools/ (not built yet) |
+| Wiki | https://itmecasey.com/wiki/arctools/  |
 
 ### One-line description
 

@@ -1,7 +1,7 @@
 # Project Status
 <!-- status-format: 1 -->
 Updated: 2026-12-16
-Summary: Arc Tools (Arc Driller addon) has all seven tools on NeoForge 26.3, played and approved by Casey, branding done, CurseForge project and CI done; wiki and first beta release are left.
+Summary: Arc Tools (Arc Driller addon) has all seven tools on NeoForge 26.3, played and approved by Casey, branding done, CurseForge project and CI done; wiki live; the first beta release is left.
 Spend: ElevenLabs sound effects, about 18 credits
 
 ## Foundation
@@ -39,8 +39,8 @@ Spend: ElevenLabs sound effects, about 18 credits
 
 ## Documentation
 - [x] Scripting docs in the repo (w:1)
-- [ ] Wiki built (w:2)
-- [ ] Wiki live (w:1)
+- [x] Wiki built (w:2)
+- [x] Wiki live (w:1)
 
 ## Ports
 - [ ] 26.4 and the other versions and loaders, after the first release (w:5)
