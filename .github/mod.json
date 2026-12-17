@@ -2,7 +2,7 @@
   "id": "arctools",
   "name": "Arc Tools",
   "curseforge": {
-    "project_id": 0,
+    "project_id": 1881070,
     "requires": [
       "barely-core",
       "arc-driller",
