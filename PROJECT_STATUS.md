@@ -1,7 +1,7 @@
 # Project Status
 <!-- status-format: 1 -->
 Updated: 2026-12-16
-Summary: Arc Tools (Arc Driller addon) has all seven tools on NeoForge 26.3, played and approved by Casey, branding done, CurseForge project and CI done; wiki live; the first beta release is left.
+Summary: Arc Tools 2026.12.1 (NeoForge 26.3) is released as a beta and waiting for CurseForge moderation; ports are next.
 Spend: ElevenLabs sound effects, about 18 credits
 
 ## Foundation
@@ -35,7 +35,8 @@ Spend: ElevenLabs sound effects, about 18 credits
 - [x] Diorama gallery pictures and branding stage recorded in modflow (w:2)
 - [x] CurseForge project (w:1)
 - [x] Shared CI (w:2)
-- [ ] First beta release (w:2)
+- [x] First beta release built and uploaded: 2026.12.1, CurseForge file 10371589 (w:2)
+- [ ] First beta live on CurseForge after moderation, and the wiki CurseForge button added (w:1)
 
 ## Documentation
 - [x] Scripting docs in the repo (w:1)
