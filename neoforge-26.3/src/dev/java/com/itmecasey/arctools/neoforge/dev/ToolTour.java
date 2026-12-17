@@ -416,6 +416,7 @@ public final class ToolTour {
         showPhase("tools hotbar, lantern off held", "tools", lantern);
         showPhase("tools hotbar, pickaxe held", "tools", Kind.PICKAXE.ordinal());
         showPhase("tools hotbar, empty hand", "tools", 7);
+        shot(1, "showcase");
         showPhase("bare tools hotbar, empty hand", "bare", 7);
         showPhase("vanilla hotbar, empty hand", "vanilla", 7);
         showPhase("empty hotbar, empty hand", "none", 7);

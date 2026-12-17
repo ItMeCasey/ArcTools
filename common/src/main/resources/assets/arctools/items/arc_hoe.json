@@ -1,332 +1,348 @@
 {
   "model": {
-    "type": "minecraft:composite",
-    "models": [
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
       {
-        "type": "minecraft:model",
-        "model": "arctools:item/arc_hoe"
-      },
-      {
-        "type": "minecraft:range_dispatch",
-        "property": "minecraft:custom_model_data",
-        "index": 0,
-        "entries": [
-          {
-            "threshold": 1,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_hoe/speed_1"
-            }
-          },
-          {
-            "threshold": 2,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_hoe/speed_2"
-            }
-          },
-          {
-            "threshold": 3,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_hoe/speed_3"
-            }
-          },
-          {
-            "threshold": 4,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_hoe/speed_4"
-            }
-          },
-          {
-            "threshold": 5,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_hoe/speed_5"
-            }
-          }
+        "when": [
+          "ground",
+          "fixed"
         ],
-        "fallback": {
-          "type": "minecraft:empty"
-        }
-      },
-      {
-        "type": "minecraft:range_dispatch",
-        "property": "minecraft:custom_model_data",
-        "index": 1,
-        "entries": [
-          {
-            "threshold": 1,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_hoe/capacity_1"
-            }
-          },
-          {
-            "threshold": 2,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_hoe/capacity_2"
-            }
-          },
-          {
-            "threshold": 3,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_hoe/capacity_3"
-            }
-          },
-          {
-            "threshold": 4,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_hoe/capacity_4"
-            }
-          },
-          {
-            "threshold": 5,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_hoe/capacity_5"
-            }
-          }
-        ],
-        "fallback": {
-          "type": "minecraft:empty"
-        }
-      },
-      {
-        "type": "minecraft:range_dispatch",
-        "property": "minecraft:custom_model_data",
-        "index": 2,
-        "entries": [
-          {
-            "threshold": 1,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_hoe/efficiency_1"
-            }
-          },
-          {
-            "threshold": 2,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_hoe/efficiency_2"
-            }
-          },
-          {
-            "threshold": 3,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_hoe/efficiency_3"
-            }
-          },
-          {
-            "threshold": 4,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_hoe/efficiency_4"
-            }
-          },
-          {
-            "threshold": 5,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_hoe/efficiency_5"
-            }
-          }
-        ],
-        "fallback": {
-          "type": "minecraft:empty"
-        }
-      },
-      {
-        "type": "minecraft:range_dispatch",
-        "property": "minecraft:custom_model_data",
-        "index": 3,
-        "entries": [
-          {
-            "threshold": 1,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_hoe/fortune_1"
-            }
-          },
-          {
-            "threshold": 2,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_hoe/fortune_2"
-            }
-          },
-          {
-            "threshold": 3,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_hoe/fortune_3"
-            }
-          },
-          {
-            "threshold": 4,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_hoe/fortune_4"
-            }
-          },
-          {
-            "threshold": 5,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_hoe/fortune_5"
-            }
-          }
-        ],
-        "fallback": {
-          "type": "minecraft:empty"
-        }
-      },
-      {
-        "type": "minecraft:range_dispatch",
-        "property": "minecraft:custom_model_data",
-        "index": 4,
-        "entries": [
-          {
-            "threshold": 1,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_hoe/width_1"
-            }
-          },
-          {
-            "threshold": 2,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_hoe/width_2"
-            }
-          },
-          {
-            "threshold": 3,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_hoe/width_3"
-            }
-          },
-          {
-            "threshold": 4,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_hoe/width_4"
-            }
-          },
-          {
-            "threshold": 5,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_hoe/width_5"
-            }
-          }
-        ],
-        "fallback": {
-          "type": "minecraft:empty"
-        }
-      },
-      {
-        "type": "minecraft:range_dispatch",
-        "property": "minecraft:custom_model_data",
-        "index": 5,
-        "entries": [
-          {
-            "threshold": 1,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_hoe/height_1"
-            }
-          },
-          {
-            "threshold": 2,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_hoe/height_2"
-            }
-          },
-          {
-            "threshold": 3,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_hoe/height_3"
-            }
-          },
-          {
-            "threshold": 4,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_hoe/height_4"
-            }
-          },
-          {
-            "threshold": 5,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_hoe/height_5"
-            }
-          }
-        ],
-        "fallback": {
-          "type": "minecraft:empty"
-        }
-      },
-      {
-        "type": "minecraft:range_dispatch",
-        "property": "minecraft:custom_model_data",
-        "index": 6,
-        "entries": [
-          {
-            "threshold": 1,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_hoe/silk_touch_1"
-            }
-          }
-        ],
-        "fallback": {
-          "type": "minecraft:empty"
-        }
-      },
-      {
-        "type": "minecraft:range_dispatch",
-        "property": "minecraft:custom_model_data",
-        "index": 7,
-        "entries": [
-          {
-            "threshold": 1,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_hoe/harvest_1"
-            }
-          }
-        ],
-        "fallback": {
-          "type": "minecraft:empty"
-        }
-      },
-      {
-        "type": "minecraft:range_dispatch",
-        "property": "minecraft:custom_model_data",
-        "index": 8,
-        "entries": [
-          {
-            "threshold": 1,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_hoe/magnet_1"
-            }
-          }
-        ],
-        "fallback": {
-          "type": "minecraft:empty"
+        "model": {
+          "type": "minecraft:model",
+          "model": "arctools:item/icon/arc_hoe"
         }
       }
-    ]
+    ],
+    "fallback": {
+      "type": "minecraft:composite",
+      "models": [
+        {
+          "type": "minecraft:model",
+          "model": "arctools:item/arc_hoe"
+        },
+        {
+          "type": "minecraft:range_dispatch",
+          "property": "minecraft:custom_model_data",
+          "index": 0,
+          "entries": [
+            {
+              "threshold": 1,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_hoe/speed_1"
+              }
+            },
+            {
+              "threshold": 2,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_hoe/speed_2"
+              }
+            },
+            {
+              "threshold": 3,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_hoe/speed_3"
+              }
+            },
+            {
+              "threshold": 4,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_hoe/speed_4"
+              }
+            },
+            {
+              "threshold": 5,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_hoe/speed_5"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:empty"
+          }
+        },
+        {
+          "type": "minecraft:range_dispatch",
+          "property": "minecraft:custom_model_data",
+          "index": 1,
+          "entries": [
+            {
+              "threshold": 1,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_hoe/capacity_1"
+              }
+            },
+            {
+              "threshold": 2,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_hoe/capacity_2"
+              }
+            },
+            {
+              "threshold": 3,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_hoe/capacity_3"
+              }
+            },
+            {
+              "threshold": 4,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_hoe/capacity_4"
+              }
+            },
+            {
+              "threshold": 5,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_hoe/capacity_5"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:empty"
+          }
+        },
+        {
+          "type": "minecraft:range_dispatch",
+          "property": "minecraft:custom_model_data",
+          "index": 2,
+          "entries": [
+            {
+              "threshold": 1,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_hoe/efficiency_1"
+              }
+            },
+            {
+              "threshold": 2,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_hoe/efficiency_2"
+              }
+            },
+            {
+              "threshold": 3,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_hoe/efficiency_3"
+              }
+            },
+            {
+              "threshold": 4,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_hoe/efficiency_4"
+              }
+            },
+            {
+              "threshold": 5,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_hoe/efficiency_5"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:empty"
+          }
+        },
+        {
+          "type": "minecraft:range_dispatch",
+          "property": "minecraft:custom_model_data",
+          "index": 3,
+          "entries": [
+            {
+              "threshold": 1,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_hoe/fortune_1"
+              }
+            },
+            {
+              "threshold": 2,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_hoe/fortune_2"
+              }
+            },
+            {
+              "threshold": 3,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_hoe/fortune_3"
+              }
+            },
+            {
+              "threshold": 4,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_hoe/fortune_4"
+              }
+            },
+            {
+              "threshold": 5,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_hoe/fortune_5"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:empty"
+          }
+        },
+        {
+          "type": "minecraft:range_dispatch",
+          "property": "minecraft:custom_model_data",
+          "index": 4,
+          "entries": [
+            {
+              "threshold": 1,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_hoe/width_1"
+              }
+            },
+            {
+              "threshold": 2,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_hoe/width_2"
+              }
+            },
+            {
+              "threshold": 3,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_hoe/width_3"
+              }
+            },
+            {
+              "threshold": 4,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_hoe/width_4"
+              }
+            },
+            {
+              "threshold": 5,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_hoe/width_5"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:empty"
+          }
+        },
+        {
+          "type": "minecraft:range_dispatch",
+          "property": "minecraft:custom_model_data",
+          "index": 5,
+          "entries": [
+            {
+              "threshold": 1,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_hoe/height_1"
+              }
+            },
+            {
+              "threshold": 2,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_hoe/height_2"
+              }
+            },
+            {
+              "threshold": 3,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_hoe/height_3"
+              }
+            },
+            {
+              "threshold": 4,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_hoe/height_4"
+              }
+            },
+            {
+              "threshold": 5,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_hoe/height_5"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:empty"
+          }
+        },
+        {
+          "type": "minecraft:range_dispatch",
+          "property": "minecraft:custom_model_data",
+          "index": 6,
+          "entries": [
+            {
+              "threshold": 1,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_hoe/silk_touch_1"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:empty"
+          }
+        },
+        {
+          "type": "minecraft:range_dispatch",
+          "property": "minecraft:custom_model_data",
+          "index": 7,
+          "entries": [
+            {
+              "threshold": 1,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_hoe/harvest_1"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:empty"
+          }
+        },
+        {
+          "type": "minecraft:range_dispatch",
+          "property": "minecraft:custom_model_data",
+          "index": 8,
+          "entries": [
+            {
+              "threshold": 1,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_hoe/magnet_1"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:empty"
+          }
+        }
+      ]
+    }
   }
 }

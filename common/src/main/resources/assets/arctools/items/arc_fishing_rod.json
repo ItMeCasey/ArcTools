@@ -1,224 +1,240 @@
 {
   "model": {
-    "type": "minecraft:composite",
-    "models": [
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
       {
-        "type": "minecraft:composite",
-        "models": [
-          {
-            "type": "minecraft:model",
-            "model": "arctools:item/arc_fishing_rod"
-          },
-          {
-            "type": "minecraft:condition",
-            "property": "minecraft:fishing_rod/cast",
-            "on_true": {
-              "type": "minecraft:empty"
-            },
-            "on_false": {
-              "type": "minecraft:model",
-              "model": "arctools:item/arc_fishing_rod_bobber"
-            }
-          }
-        ]
-      },
-      {
-        "type": "minecraft:range_dispatch",
-        "property": "minecraft:custom_model_data",
-        "index": 0,
-        "entries": [
-          {
-            "threshold": 1,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_fishing_rod/speed_1"
-            }
-          },
-          {
-            "threshold": 2,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_fishing_rod/speed_2"
-            }
-          },
-          {
-            "threshold": 3,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_fishing_rod/speed_3"
-            }
-          },
-          {
-            "threshold": 4,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_fishing_rod/speed_4"
-            }
-          },
-          {
-            "threshold": 5,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_fishing_rod/speed_5"
-            }
-          }
+        "when": [
+          "ground",
+          "fixed"
         ],
-        "fallback": {
-          "type": "minecraft:empty"
-        }
-      },
-      {
-        "type": "minecraft:range_dispatch",
-        "property": "minecraft:custom_model_data",
-        "index": 1,
-        "entries": [
-          {
-            "threshold": 1,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_fishing_rod/fortune_1"
-            }
-          },
-          {
-            "threshold": 2,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_fishing_rod/fortune_2"
-            }
-          },
-          {
-            "threshold": 3,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_fishing_rod/fortune_3"
-            }
-          },
-          {
-            "threshold": 4,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_fishing_rod/fortune_4"
-            }
-          },
-          {
-            "threshold": 5,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_fishing_rod/fortune_5"
-            }
-          }
-        ],
-        "fallback": {
-          "type": "minecraft:empty"
-        }
-      },
-      {
-        "type": "minecraft:range_dispatch",
-        "property": "minecraft:custom_model_data",
-        "index": 2,
-        "entries": [
-          {
-            "threshold": 1,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_fishing_rod/capacity_1"
-            }
-          },
-          {
-            "threshold": 2,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_fishing_rod/capacity_2"
-            }
-          },
-          {
-            "threshold": 3,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_fishing_rod/capacity_3"
-            }
-          },
-          {
-            "threshold": 4,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_fishing_rod/capacity_4"
-            }
-          },
-          {
-            "threshold": 5,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_fishing_rod/capacity_5"
-            }
-          }
-        ],
-        "fallback": {
-          "type": "minecraft:empty"
-        }
-      },
-      {
-        "type": "minecraft:range_dispatch",
-        "property": "minecraft:custom_model_data",
-        "index": 3,
-        "entries": [
-          {
-            "threshold": 1,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_fishing_rod/efficiency_1"
-            }
-          },
-          {
-            "threshold": 2,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_fishing_rod/efficiency_2"
-            }
-          },
-          {
-            "threshold": 3,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_fishing_rod/efficiency_3"
-            }
-          },
-          {
-            "threshold": 4,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_fishing_rod/efficiency_4"
-            }
-          },
-          {
-            "threshold": 5,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_fishing_rod/efficiency_5"
-            }
-          }
-        ],
-        "fallback": {
-          "type": "minecraft:empty"
-        }
-      },
-      {
-        "type": "minecraft:range_dispatch",
-        "property": "minecraft:custom_model_data",
-        "index": 4,
-        "entries": [
-          {
-            "threshold": 1,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_fishing_rod/auto_smelt_1"
-            }
-          }
-        ],
-        "fallback": {
-          "type": "minecraft:empty"
+        "model": {
+          "type": "minecraft:model",
+          "model": "arctools:item/icon/arc_fishing_rod"
         }
       }
-    ]
+    ],
+    "fallback": {
+      "type": "minecraft:composite",
+      "models": [
+        {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "arctools:item/arc_fishing_rod"
+            },
+            {
+              "type": "minecraft:condition",
+              "property": "minecraft:fishing_rod/cast",
+              "on_true": {
+                "type": "minecraft:empty"
+              },
+              "on_false": {
+                "type": "minecraft:model",
+                "model": "arctools:item/arc_fishing_rod_bobber"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:range_dispatch",
+          "property": "minecraft:custom_model_data",
+          "index": 0,
+          "entries": [
+            {
+              "threshold": 1,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_fishing_rod/speed_1"
+              }
+            },
+            {
+              "threshold": 2,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_fishing_rod/speed_2"
+              }
+            },
+            {
+              "threshold": 3,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_fishing_rod/speed_3"
+              }
+            },
+            {
+              "threshold": 4,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_fishing_rod/speed_4"
+              }
+            },
+            {
+              "threshold": 5,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_fishing_rod/speed_5"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:empty"
+          }
+        },
+        {
+          "type": "minecraft:range_dispatch",
+          "property": "minecraft:custom_model_data",
+          "index": 1,
+          "entries": [
+            {
+              "threshold": 1,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_fishing_rod/fortune_1"
+              }
+            },
+            {
+              "threshold": 2,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_fishing_rod/fortune_2"
+              }
+            },
+            {
+              "threshold": 3,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_fishing_rod/fortune_3"
+              }
+            },
+            {
+              "threshold": 4,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_fishing_rod/fortune_4"
+              }
+            },
+            {
+              "threshold": 5,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_fishing_rod/fortune_5"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:empty"
+          }
+        },
+        {
+          "type": "minecraft:range_dispatch",
+          "property": "minecraft:custom_model_data",
+          "index": 2,
+          "entries": [
+            {
+              "threshold": 1,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_fishing_rod/capacity_1"
+              }
+            },
+            {
+              "threshold": 2,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_fishing_rod/capacity_2"
+              }
+            },
+            {
+              "threshold": 3,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_fishing_rod/capacity_3"
+              }
+            },
+            {
+              "threshold": 4,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_fishing_rod/capacity_4"
+              }
+            },
+            {
+              "threshold": 5,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_fishing_rod/capacity_5"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:empty"
+          }
+        },
+        {
+          "type": "minecraft:range_dispatch",
+          "property": "minecraft:custom_model_data",
+          "index": 3,
+          "entries": [
+            {
+              "threshold": 1,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_fishing_rod/efficiency_1"
+              }
+            },
+            {
+              "threshold": 2,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_fishing_rod/efficiency_2"
+              }
+            },
+            {
+              "threshold": 3,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_fishing_rod/efficiency_3"
+              }
+            },
+            {
+              "threshold": 4,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_fishing_rod/efficiency_4"
+              }
+            },
+            {
+              "threshold": 5,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_fishing_rod/efficiency_5"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:empty"
+          }
+        },
+        {
+          "type": "minecraft:range_dispatch",
+          "property": "minecraft:custom_model_data",
+          "index": 4,
+          "entries": [
+            {
+              "threshold": 1,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_fishing_rod/auto_smelt_1"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:empty"
+          }
+        }
+      ]
+    }
   }
 }

@@ -178,6 +178,87 @@ def item_model(name, base, part):
     return {"type": "minecraft:composite", "models": parts}
 
 
+# ---- the flat picture a tool is drawn as when dropped or framed, where the full model is too heavy to draw many times
+
+# each face as origin, across and down, in fractions of the box
+FACE_QUADS = {
+    "north": ((1, 1, 0), (-1, 0, 0), (0, -1, 0)), "south": ((0, 1, 1), (1, 0, 0), (0, -1, 0)),
+    "west": ((0, 1, 0), (0, 0, 1), (0, -1, 0)), "east": ((1, 1, 1), (0, 0, -1), (0, -1, 0)),
+    "up": ((0, 1, 0), (1, 0, 0), (0, 0, 1)), "down": ((0, 0, 1), (1, 0, 0), (0, 0, -1)),
+}
+
+
+def picture(atlas, elements, view, size=64, over=3):
+    """Renders baked elements the way the inventory shows them (orthographic, through the gui display transform)."""
+    big = size * over
+    image = Image.new("RGBA", (big, big))
+    pixels, texels = image.load(), atlas.load()
+    depth = [-1e9] * (big * big)
+    m = matrix(view["rotation"])
+    scale, shift = view["scale"][0], view["translation"]
+    for e in elements:
+        turn = e.get("rotation")
+        tm_ = None
+        if turn:
+            angles = [0, 0, 0]
+            angles["xyz".index(turn["axis"])] = turn["angle"]
+            tm_ = matrix(angles)
+
+        def place(f):
+            p = [e["from"][i] + f[i] * (e["to"][i] - e["from"][i]) for i in range(3)]
+            if tm_:
+                rel = apply(tm_, [p[i] - turn["origin"][i] for i in range(3)])
+                p = [rel[i] + turn["origin"][i] for i in range(3)]
+            v = apply(m, [c - 8 for c in p])
+            x, y, z = (v[i] * scale + shift[i] for i in range(3))
+            return ((x + 8) * big / 16, (8 - y) * big / 16, z)
+
+        for name, face in e["faces"].items():
+            o, du, dv = FACE_QUADS[name]
+            a = place(o)
+            b = place([o[i] + du[i] for i in range(3)])
+            c = place([o[i] + dv[i] for i in range(3)])
+            ux, uy, uz = (b[i] - a[i] for i in range(3))
+            vx, vy, vz = (c[i] - a[i] for i in range(3))
+            det = ux * vy - uy * vx
+            if abs(det) < 1e-9:
+                continue
+            nx, ny, nz = uy * vz - uz * vy, uz * vx - ux * vz, det
+            length = math.sqrt(nx * nx + ny * ny + nz * nz * (big / 16) ** 2)
+            light = 1.0 if e.get("light_emission") else 0.6 + 0.4 * abs(nz * big / 16) / length
+            u0, v0, u1, v1 = (t * atlas.width / 16 for t in face["uv"])
+            xs = (a[0], b[0], c[0], b[0] + vx)
+            ys = (a[1], b[1], c[1], b[1] + vy)
+            for py in range(max(0, int(min(ys))), min(big, int(max(ys)) + 1)):
+                for px in range(max(0, int(min(xs))), min(big, int(max(xs)) + 1)):
+                    rx, ry = px + 0.5 - a[0], py + 0.5 - a[1]
+                    u = (rx * vy - ry * vx) / det
+                    v = (ux * ry - uy * rx) / det
+                    if not (0 <= u <= 1 and 0 <= v <= 1):
+                        continue
+                    z = a[2] + u * uz + v * vz
+                    if z <= depth[py * big + px]:
+                        continue
+                    r, g, b_, alpha = texels[min(int(u0 + u * (u1 - u0)), int(u1) - 1), min(int(v0 + v * (v1 - v0)), int(v1) - 1)]
+                    if alpha < 128:
+                        continue
+                    depth[py * big + px] = z
+                    pixels[px, py] = (int(r * light), int(g * light), int(b_ * light), 255)
+    small = image.resize((size, size), Image.BOX)
+    alpha = small.getchannel("A").point(lambda x: 255 if x >= 110 else 0)
+    small.putalpha(alpha)
+    return small
+
+
+def flat_model(name):
+    face = {"uv": [0, 0, 16, 16], "texture": "#icon"}
+    write(ASSETS / f"models/item/icon/{name}.json", {
+        "textures": {"icon": f"{NS}:item/icon/{name}", "particle": f"{NS}:item/icon/{name}"},
+        "elements": [{"from": [0, 0, 8], "to": [16, 16, 8], "faces": {"south": face, "north": face}}],
+        "display": {"ground": {"rotation": [0, 0, 0], "translation": [0, 2, 0], "scale": [0.5] * 3},
+                    "fixed": {"rotation": [0, 180, 0], "translation": [0, 0, 0], "scale": [1] * 3}}})
+
+
 def bake_to(texture_name, variants):
     atlas, baked = dm.bake(variants)
     path = ASSETS / f"textures/item/{texture_name}.png"
@@ -204,6 +285,10 @@ def models():
             so_far += variants[f"augment/{name}/{chip}_{levels(chip)}"]
         texture, baked = bake_to(name + "_model", variants)
         display, bay = displays(name, base)
+        icon_path = ASSETS / f"textures/item/icon/{name}.png"
+        icon_path.parent.mkdir(parents=True, exist_ok=True)
+        picture(Image.open(ASSETS / f"textures/item/{name}_model.png").convert("RGBA"), baked[name], display["gui"]).save(icon_path)
+        flat_model(name)
         for key, elements in baked.items():
             write(ASSETS / f"models/item/{key}.json", {"textures": {"atlas": texture, "particle": texture}, "elements": elements, "display": display})
             write(ASSETS / f"models/item/preview/{key}.json", {"parent": f"{NS}:item/{key}", "display": {"gui": bay}})
@@ -211,7 +296,9 @@ def models():
         if name == "arc_fishing_rod":
             whole = {"type": "minecraft:composite", "models": [ref(name), {"type": "minecraft:condition", "property": "minecraft:fishing_rod/cast",
                      "on_true": {"type": "minecraft:empty"}, "on_false": ref("arc_fishing_rod_bobber")}]}
-        write(ASSETS / f"items/{name}.json", {"model": item_model(name, whole, lambda key: ref(f"augment/{name}/{key}"))})
+        write(ASSETS / f"items/{name}.json", {"model": {"type": "minecraft:select", "property": "minecraft:display_context",
+              "cases": [{"when": ["ground", "fixed"], "model": ref(f"icon/{name}")}],
+              "fallback": item_model(name, whole, lambda key: ref(f"augment/{name}/{key}"))}})
         write(ASSETS / f"items/{name}_preview.json", {"oversized_in_gui": True,
               "model": item_model(name, ref("preview/" + name), lambda key: ref(f"preview/augment/{name}/{key}"))})
     head = settle(tm.grapple_head())

@@ -1,422 +1,438 @@
 {
   "model": {
-    "type": "minecraft:composite",
-    "models": [
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
       {
-        "type": "minecraft:model",
-        "model": "arctools:item/arc_pickaxe"
-      },
-      {
-        "type": "minecraft:range_dispatch",
-        "property": "minecraft:custom_model_data",
-        "index": 0,
-        "entries": [
-          {
-            "threshold": 1,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_pickaxe/speed_1"
-            }
-          },
-          {
-            "threshold": 2,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_pickaxe/speed_2"
-            }
-          },
-          {
-            "threshold": 3,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_pickaxe/speed_3"
-            }
-          },
-          {
-            "threshold": 4,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_pickaxe/speed_4"
-            }
-          },
-          {
-            "threshold": 5,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_pickaxe/speed_5"
-            }
-          }
+        "when": [
+          "ground",
+          "fixed"
         ],
-        "fallback": {
-          "type": "minecraft:empty"
-        }
-      },
-      {
-        "type": "minecraft:range_dispatch",
-        "property": "minecraft:custom_model_data",
-        "index": 1,
-        "entries": [
-          {
-            "threshold": 1,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_pickaxe/capacity_1"
-            }
-          },
-          {
-            "threshold": 2,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_pickaxe/capacity_2"
-            }
-          },
-          {
-            "threshold": 3,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_pickaxe/capacity_3"
-            }
-          },
-          {
-            "threshold": 4,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_pickaxe/capacity_4"
-            }
-          },
-          {
-            "threshold": 5,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_pickaxe/capacity_5"
-            }
-          }
-        ],
-        "fallback": {
-          "type": "minecraft:empty"
-        }
-      },
-      {
-        "type": "minecraft:range_dispatch",
-        "property": "minecraft:custom_model_data",
-        "index": 2,
-        "entries": [
-          {
-            "threshold": 1,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_pickaxe/efficiency_1"
-            }
-          },
-          {
-            "threshold": 2,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_pickaxe/efficiency_2"
-            }
-          },
-          {
-            "threshold": 3,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_pickaxe/efficiency_3"
-            }
-          },
-          {
-            "threshold": 4,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_pickaxe/efficiency_4"
-            }
-          },
-          {
-            "threshold": 5,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_pickaxe/efficiency_5"
-            }
-          }
-        ],
-        "fallback": {
-          "type": "minecraft:empty"
-        }
-      },
-      {
-        "type": "minecraft:range_dispatch",
-        "property": "minecraft:custom_model_data",
-        "index": 3,
-        "entries": [
-          {
-            "threshold": 1,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_pickaxe/fortune_1"
-            }
-          },
-          {
-            "threshold": 2,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_pickaxe/fortune_2"
-            }
-          },
-          {
-            "threshold": 3,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_pickaxe/fortune_3"
-            }
-          },
-          {
-            "threshold": 4,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_pickaxe/fortune_4"
-            }
-          },
-          {
-            "threshold": 5,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_pickaxe/fortune_5"
-            }
-          }
-        ],
-        "fallback": {
-          "type": "minecraft:empty"
-        }
-      },
-      {
-        "type": "minecraft:range_dispatch",
-        "property": "minecraft:custom_model_data",
-        "index": 4,
-        "entries": [
-          {
-            "threshold": 1,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_pickaxe/width_1"
-            }
-          },
-          {
-            "threshold": 2,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_pickaxe/width_2"
-            }
-          },
-          {
-            "threshold": 3,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_pickaxe/width_3"
-            }
-          },
-          {
-            "threshold": 4,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_pickaxe/width_4"
-            }
-          },
-          {
-            "threshold": 5,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_pickaxe/width_5"
-            }
-          }
-        ],
-        "fallback": {
-          "type": "minecraft:empty"
-        }
-      },
-      {
-        "type": "minecraft:range_dispatch",
-        "property": "minecraft:custom_model_data",
-        "index": 5,
-        "entries": [
-          {
-            "threshold": 1,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_pickaxe/height_1"
-            }
-          },
-          {
-            "threshold": 2,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_pickaxe/height_2"
-            }
-          },
-          {
-            "threshold": 3,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_pickaxe/height_3"
-            }
-          },
-          {
-            "threshold": 4,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_pickaxe/height_4"
-            }
-          },
-          {
-            "threshold": 5,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_pickaxe/height_5"
-            }
-          }
-        ],
-        "fallback": {
-          "type": "minecraft:empty"
-        }
-      },
-      {
-        "type": "minecraft:range_dispatch",
-        "property": "minecraft:custom_model_data",
-        "index": 6,
-        "entries": [
-          {
-            "threshold": 1,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_pickaxe/depth_1"
-            }
-          },
-          {
-            "threshold": 2,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_pickaxe/depth_2"
-            }
-          },
-          {
-            "threshold": 3,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_pickaxe/depth_3"
-            }
-          },
-          {
-            "threshold": 4,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_pickaxe/depth_4"
-            }
-          },
-          {
-            "threshold": 5,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_pickaxe/depth_5"
-            }
-          }
-        ],
-        "fallback": {
-          "type": "minecraft:empty"
-        }
-      },
-      {
-        "type": "minecraft:range_dispatch",
-        "property": "minecraft:custom_model_data",
-        "index": 7,
-        "entries": [
-          {
-            "threshold": 1,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_pickaxe/silk_touch_1"
-            }
-          }
-        ],
-        "fallback": {
-          "type": "minecraft:empty"
-        }
-      },
-      {
-        "type": "minecraft:range_dispatch",
-        "property": "minecraft:custom_model_data",
-        "index": 8,
-        "entries": [
-          {
-            "threshold": 1,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_pickaxe/auto_smelt_1"
-            }
-          }
-        ],
-        "fallback": {
-          "type": "minecraft:empty"
-        }
-      },
-      {
-        "type": "minecraft:range_dispatch",
-        "property": "minecraft:custom_model_data",
-        "index": 9,
-        "entries": [
-          {
-            "threshold": 1,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_pickaxe/vein_1"
-            }
-          },
-          {
-            "threshold": 2,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_pickaxe/vein_2"
-            }
-          },
-          {
-            "threshold": 3,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_pickaxe/vein_3"
-            }
-          },
-          {
-            "threshold": 4,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_pickaxe/vein_4"
-            }
-          },
-          {
-            "threshold": 5,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_pickaxe/vein_5"
-            }
-          }
-        ],
-        "fallback": {
-          "type": "minecraft:empty"
-        }
-      },
-      {
-        "type": "minecraft:range_dispatch",
-        "property": "minecraft:custom_model_data",
-        "index": 10,
-        "entries": [
-          {
-            "threshold": 1,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arctools:item/augment/arc_pickaxe/magnet_1"
-            }
-          }
-        ],
-        "fallback": {
-          "type": "minecraft:empty"
+        "model": {
+          "type": "minecraft:model",
+          "model": "arctools:item/icon/arc_pickaxe"
         }
       }
-    ]
+    ],
+    "fallback": {
+      "type": "minecraft:composite",
+      "models": [
+        {
+          "type": "minecraft:model",
+          "model": "arctools:item/arc_pickaxe"
+        },
+        {
+          "type": "minecraft:range_dispatch",
+          "property": "minecraft:custom_model_data",
+          "index": 0,
+          "entries": [
+            {
+              "threshold": 1,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_pickaxe/speed_1"
+              }
+            },
+            {
+              "threshold": 2,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_pickaxe/speed_2"
+              }
+            },
+            {
+              "threshold": 3,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_pickaxe/speed_3"
+              }
+            },
+            {
+              "threshold": 4,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_pickaxe/speed_4"
+              }
+            },
+            {
+              "threshold": 5,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_pickaxe/speed_5"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:empty"
+          }
+        },
+        {
+          "type": "minecraft:range_dispatch",
+          "property": "minecraft:custom_model_data",
+          "index": 1,
+          "entries": [
+            {
+              "threshold": 1,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_pickaxe/capacity_1"
+              }
+            },
+            {
+              "threshold": 2,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_pickaxe/capacity_2"
+              }
+            },
+            {
+              "threshold": 3,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_pickaxe/capacity_3"
+              }
+            },
+            {
+              "threshold": 4,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_pickaxe/capacity_4"
+              }
+            },
+            {
+              "threshold": 5,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_pickaxe/capacity_5"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:empty"
+          }
+        },
+        {
+          "type": "minecraft:range_dispatch",
+          "property": "minecraft:custom_model_data",
+          "index": 2,
+          "entries": [
+            {
+              "threshold": 1,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_pickaxe/efficiency_1"
+              }
+            },
+            {
+              "threshold": 2,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_pickaxe/efficiency_2"
+              }
+            },
+            {
+              "threshold": 3,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_pickaxe/efficiency_3"
+              }
+            },
+            {
+              "threshold": 4,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_pickaxe/efficiency_4"
+              }
+            },
+            {
+              "threshold": 5,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_pickaxe/efficiency_5"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:empty"
+          }
+        },
+        {
+          "type": "minecraft:range_dispatch",
+          "property": "minecraft:custom_model_data",
+          "index": 3,
+          "entries": [
+            {
+              "threshold": 1,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_pickaxe/fortune_1"
+              }
+            },
+            {
+              "threshold": 2,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_pickaxe/fortune_2"
+              }
+            },
+            {
+              "threshold": 3,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_pickaxe/fortune_3"
+              }
+            },
+            {
+              "threshold": 4,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_pickaxe/fortune_4"
+              }
+            },
+            {
+              "threshold": 5,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_pickaxe/fortune_5"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:empty"
+          }
+        },
+        {
+          "type": "minecraft:range_dispatch",
+          "property": "minecraft:custom_model_data",
+          "index": 4,
+          "entries": [
+            {
+              "threshold": 1,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_pickaxe/width_1"
+              }
+            },
+            {
+              "threshold": 2,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_pickaxe/width_2"
+              }
+            },
+            {
+              "threshold": 3,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_pickaxe/width_3"
+              }
+            },
+            {
+              "threshold": 4,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_pickaxe/width_4"
+              }
+            },
+            {
+              "threshold": 5,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_pickaxe/width_5"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:empty"
+          }
+        },
+        {
+          "type": "minecraft:range_dispatch",
+          "property": "minecraft:custom_model_data",
+          "index": 5,
+          "entries": [
+            {
+              "threshold": 1,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_pickaxe/height_1"
+              }
+            },
+            {
+              "threshold": 2,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_pickaxe/height_2"
+              }
+            },
+            {
+              "threshold": 3,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_pickaxe/height_3"
+              }
+            },
+            {
+              "threshold": 4,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_pickaxe/height_4"
+              }
+            },
+            {
+              "threshold": 5,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_pickaxe/height_5"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:empty"
+          }
+        },
+        {
+          "type": "minecraft:range_dispatch",
+          "property": "minecraft:custom_model_data",
+          "index": 6,
+          "entries": [
+            {
+              "threshold": 1,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_pickaxe/depth_1"
+              }
+            },
+            {
+              "threshold": 2,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_pickaxe/depth_2"
+              }
+            },
+            {
+              "threshold": 3,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_pickaxe/depth_3"
+              }
+            },
+            {
+              "threshold": 4,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_pickaxe/depth_4"
+              }
+            },
+            {
+              "threshold": 5,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_pickaxe/depth_5"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:empty"
+          }
+        },
+        {
+          "type": "minecraft:range_dispatch",
+          "property": "minecraft:custom_model_data",
+          "index": 7,
+          "entries": [
+            {
+              "threshold": 1,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_pickaxe/silk_touch_1"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:empty"
+          }
+        },
+        {
+          "type": "minecraft:range_dispatch",
+          "property": "minecraft:custom_model_data",
+          "index": 8,
+          "entries": [
+            {
+              "threshold": 1,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_pickaxe/auto_smelt_1"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:empty"
+          }
+        },
+        {
+          "type": "minecraft:range_dispatch",
+          "property": "minecraft:custom_model_data",
+          "index": 9,
+          "entries": [
+            {
+              "threshold": 1,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_pickaxe/vein_1"
+              }
+            },
+            {
+              "threshold": 2,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_pickaxe/vein_2"
+              }
+            },
+            {
+              "threshold": 3,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_pickaxe/vein_3"
+              }
+            },
+            {
+              "threshold": 4,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_pickaxe/vein_4"
+              }
+            },
+            {
+              "threshold": 5,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_pickaxe/vein_5"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:empty"
+          }
+        },
+        {
+          "type": "minecraft:range_dispatch",
+          "property": "minecraft:custom_model_data",
+          "index": 10,
+          "entries": [
+            {
+              "threshold": 1,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arctools:item/augment/arc_pickaxe/magnet_1"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:empty"
+          }
+        }
+      ]
+    }
   }
 }
