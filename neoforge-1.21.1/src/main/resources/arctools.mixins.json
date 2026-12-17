@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "com.itmecasey.arctools.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["FishingCatchMixin"],
+  "injectors": {"defaultRequire": 1}
+}

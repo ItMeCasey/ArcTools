@@ -1,0 +1,121 @@
+// Every plugin and library version here is exact. No ranges, no snapshots; a new plugin version is mirrored to our Maven first.
+plugins {
+    id 'java-library'
+    id 'idea'
+    id 'net.minecraftforge.gradle' version '7.0.42'
+}
+
+base.archivesName = "${mod_id}-forge-mc${minecraft_version}"
+version = mod_version
+group = mod_group
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+sourceSets {
+    main {
+        java.srcDir '../common/src/main/java'
+        java.srcDir '../version-1.21.1/src/main/java'
+        java.srcDir '../version-1.21.1/src/mixin/java'
+        resources.srcDir '../version-1.21.1/src/main/resources'
+        // The headless self test only exists with -PdevTools; release jars never contain it.
+        if (project.hasProperty('devTools')) {
+            java.srcDir '../version-1.21.1/src/dev/java'
+        }
+    }
+    test {
+        java.srcDir '../common/src/test/java'
+    }
+}
+
+minecraft {
+    mappings channel: 'official', version: '1.21.1'
+    runs {
+        configureEach {
+            workingDir = layout.projectDirectory.dir('run')
+            systemProperty 'eventbus.api.strictRuntimeChecks', 'true'
+            args '--mixin.config=arctools.mixins.json'
+        }
+        register('client') {
+        }
+        register('gameTestServer') {
+            // 1.21.1's game test server will not start without a test; the self test adds one that only keeps it running
+            systemProperty 'arctools.gametest', 'true'
+        }
+        register('server') {
+            args '--nogui'
+        }
+    }
+}
+
+def imcUser = System.getenv('IMC_MAVEN_USER') ?: project.findProperty('imcMavenUser')
+def imcPass = System.getenv('IMC_MAVEN_PASSWORD') ?: project.findProperty('imcMavenPassword')
+repositories {
+    minecraft.mavenizer(it)
+    maven fg.forgeMaven
+    maven fg.minecraftLibsMaven
+    mavenCentral()
+    if (imcUser && imcPass) {
+        maven {
+            name = 'ItMeCasey Maven'
+            url = 'https://itmecasey.com/maven'
+            credentials { username = imcUser; password = imcPass }
+            content { includeGroup 'com.itmecasey' }
+        }
+    }
+}
+
+configurations {
+    localRuntime
+    runtimeClasspath.extendsFrom localRuntime
+}
+
+dependencies {
+    implementation minecraft.dependency("net.minecraftforge:forge:${minecraft_version}-${forge_version}")
+    implementation "com.itmecasey:barelycore:${minecraft_version}-forge-${barelycore_version}"
+    implementation "com.itmecasey:arcdriller:${minecraft_version}-forge-${arcdriller_version}"
+    implementation "com.itmecasey:arceffects:${minecraft_version}-forge-${arceffects_version}"
+    // Kitted is optional: compiled against, never required
+    compileOnly "com.itmecasey:kitted-api:${minecraft_version}-forge-${kitted_version}"
+    // other optional mods in a dev run, from a jar: -PmodjsJar=<path> -PkittedJar=<path>
+    if (project.hasProperty('modjsJar')) localRuntime files(project.property('modjsJar'))
+    if (project.hasProperty('kittedJar')) localRuntime files(project.property('kittedJar'))
+    testImplementation platform('org.junit:junit-bom:5.11.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+// This version has its own item models and recipe format (scripts/make_assets_1_21_1.py); the rest is common's.
+processResources {
+    from('../common/src/main/resources') {
+        exclude 'assets/arctools/items/**', 'assets/arctools/models/**', 'data/arctools/recipe/**'
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+tasks.withType(Test).configureEach {
+    useJUnitPlatform()
+}
+
+// Forge finds mixins by this manifest entry; without it none of them load.
+tasks.named('jar', Jar) {
+    manifest { attributes('MixinConfigs': 'arctools.mixins.json') }
+}
+
+// Forge jars need the pack.mcmeta, or none of the mod's assets or data load.
+var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
+    var replaceProperties = [
+        minecraft_version_range: minecraft_version_range, forge_version_range: forge_version_range,
+        barelycore_version: barelycore_version, arcdriller_version: arcdriller_version, arceffects_version: arceffects_version,
+        kitted_version: kitted_version,
+        mod_id: mod_id, mod_name: mod_name, mod_license: mod_license, mod_version: mod_version,
+        mod_authors: mod_authors, mod_description: mod_description,
+    ]
+    inputs.properties replaceProperties
+    expand replaceProperties
+    from 'src/main/templates'
+    into 'build/generated/sources/modMetadata'
+}
+sourceSets.main.resources.srcDir generateModMetadata
