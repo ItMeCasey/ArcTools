@@ -1,7 +1,7 @@
 # Project Status
 <!-- status-format: 1 -->
 Updated: 2026-12-16
-Summary: Arc Tools 2026.12.1 (NeoForge 26.3) is released as a beta; Forge and Fabric 26.3 are ported at 2026.12.2 and not released, the other versions are next.
+Summary: Arc Tools 2026.12.1 is released for NeoForge 26.3; 2026.12.2 is ported to all 17 builds and waits for CI, a client look and a release.
 Spend: ElevenLabs sound effects, about 18 credits
 
 ## Foundation
@@ -44,11 +44,11 @@ Spend: ElevenLabs sound effects, about 18 credits
 - [x] Wiki live (w:1)
 
 ## Ports
-- [x] Shared 26.3 code in version-26.3, NeoForge 26.3 on it at 2026.12.2 (w:2)
-- [x] Forge 26.3, self test passing, not released (w:2)
-- [x] Fabric 26.3, self test passing, not released (w:2)
-- [ ] 26.4, 26.2 and 26.1.2 on all three loaders (w:5)
-- [ ] 1.21.1 and 1.20.1 on all three loaders (w:5)
 
-## Known bugs
-- [x] NeoForge 26.3: Auto-smelt on the fishing rod did nothing in 2026.12.1; fixed for 2026.12.2 with the catch mixin, not released (w:1)
+- [x] NeoForge, Forge and Fabric 26.3 at 2026.12.2: build and headless self test (w:3)
+- [x] NeoForge, Forge and Fabric 26.1.2, 26.2 and 26.4: build and headless self test (w:4)
+- [x] NeoForge, Forge and Fabric 1.21.1: build and headless self test (w:3)
+- [x] Forge and Fabric 1.20.1: build and headless self test (w:3)
+- [ ] CI green on all 17 builds (w:1)
+- [ ] Ported builds looked at in a client: models, dropped icons, fishing line, lantern glow, settings; the 26.4 bobber mixin has never run (w:3)
+- [ ] 2026.12.2 released (w:2)
