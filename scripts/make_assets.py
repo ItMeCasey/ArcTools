@@ -188,15 +188,17 @@ FACE_QUADS = {
 }
 
 
-def picture(atlas, elements, view, size=64, over=3):
-    """Renders baked elements the way the inventory shows them (orthographic, through the gui display transform)."""
+def picture(atlas, elements, view, behind=(), size=64, over=3):
+    """Renders baked elements the way the inventory shows them (orthographic, through the gui display transform). Elements in
+    {@code behind} hide what is behind them but are not drawn, which leaves a chip's parts alone as a layer over the tool."""
     big = size * over
     image = Image.new("RGBA", (big, big))
     pixels, texels = image.load(), atlas.load()
     depth = [-1e9] * (big * big)
     m = matrix(view["rotation"])
     scale, shift = view["scale"][0], view["translation"]
-    for e in elements:
+    solid = [(e, False) for e in behind] + [(e, True) for e in elements]
+    for e, drawn in solid:
         turn = e.get("rotation")
         tm_ = None
         if turn:
@@ -243,18 +245,20 @@ def picture(atlas, elements, view, size=64, over=3):
                     if alpha < 128:
                         continue
                     depth[py * big + px] = z
-                    pixels[px, py] = (int(r * light), int(g * light), int(b_ * light), 255)
+                    pixels[px, py] = (int(r * light), int(g * light), int(b_ * light), 255) if drawn else (0, 0, 0, 0)
     small = image.resize((size, size), Image.BOX)
     alpha = small.getchannel("A").point(lambda x: 255 if x >= 110 else 0)
     small.putalpha(alpha)
     return small
 
 
-def flat_model(name):
+def flat_model(name, layer):
+    """One sheet of the flat icon. Later layers are a little thicker, so they sit on top from either side."""
+    d = 0.02 * (layer + 1)
     face = {"uv": [0, 0, 16, 16], "texture": "#icon"}
     write(ASSETS / f"models/item/icon/{name}.json", {
         "textures": {"icon": f"{NS}:item/icon/{name}", "particle": f"{NS}:item/icon/{name}"},
-        "elements": [{"from": [0, 0, 8], "to": [16, 16, 8], "faces": {"south": face, "north": face}}],
+        "elements": [{"from": [0, 0, 8 - d], "to": [16, 16, 8 + d], "faces": {"south": face, "north": face}}],
         "display": {"ground": {"rotation": [0, 0, 0], "translation": [0, 2, 0], "scale": [0.5] * 3},
                     "fixed": {"rotation": [0, 180, 0], "translation": [0, 0, 0], "scale": [1] * 3}}})
 
@@ -285,10 +289,19 @@ def models():
             so_far += variants[f"augment/{name}/{chip}_{levels(chip)}"]
         texture, baked = bake_to(name + "_model", variants)
         display, bay = displays(name, base)
-        icon_path = ASSETS / f"textures/item/icon/{name}.png"
-        icon_path.parent.mkdir(parents=True, exist_ok=True)
-        picture(Image.open(ASSETS / f"textures/item/{name}_model.png").convert("RGBA"), baked[name], display["gui"]).save(icon_path)
-        flat_model(name)
+        atlas = Image.open(ASSETS / f"textures/item/{name}_model.png").convert("RGBA")
+        # framed wide enough for the biggest chip parts, so every layer shares one frame
+        most = [e for chip in SLOTS[name] for e in variants[f"augment/{name}/{chip}_{levels(chip)}"]]
+        view = fitted(base + most, display["gui"]["rotation"], 15.5, 15.5)
+        layers = [(name, baked[name], (), 0)]
+        for index, chip in enumerate(SLOTS[name]):
+            for t in range(1, levels(chip) + 1):
+                layers.append((f"{name}/{chip}_{t}", baked[f"augment/{name}/{chip}_{t}"], baked[name], index + 1))
+        for key, elements, behind, layer in layers:
+            icon_path = ASSETS / f"textures/item/icon/{key}.png"
+            icon_path.parent.mkdir(parents=True, exist_ok=True)
+            picture(atlas, elements, view, behind).save(icon_path)
+            flat_model(key, layer)
         for key, elements in baked.items():
             write(ASSETS / f"models/item/{key}.json", {"textures": {"atlas": texture, "particle": texture}, "elements": elements, "display": display})
             write(ASSETS / f"models/item/preview/{key}.json", {"parent": f"{NS}:item/{key}", "display": {"gui": bay}})
@@ -297,7 +310,7 @@ def models():
             whole = {"type": "minecraft:composite", "models": [ref(name), {"type": "minecraft:condition", "property": "minecraft:fishing_rod/cast",
                      "on_true": {"type": "minecraft:empty"}, "on_false": ref("arc_fishing_rod_bobber")}]}
         write(ASSETS / f"items/{name}.json", {"model": {"type": "minecraft:select", "property": "minecraft:display_context",
-              "cases": [{"when": ["ground", "fixed"], "model": ref(f"icon/{name}")}],
+              "cases": [{"when": ["ground", "fixed"], "model": item_model(name, ref(f"icon/{name}"), lambda key: ref(f"icon/{name}/{key}"))}],
               "fallback": item_model(name, whole, lambda key: ref(f"augment/{name}/{key}"))}})
         write(ASSETS / f"items/{name}_preview.json", {"oversized_in_gui": True,
               "model": item_model(name, ref("preview/" + name), lambda key: ref(f"preview/augment/{name}/{key}"))})
