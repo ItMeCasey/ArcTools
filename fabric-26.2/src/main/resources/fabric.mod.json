@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "arctools",
+  "version": "${version}",
+  "name": "${mod_name}",
+  "description": "${mod_description}",
+  "authors": ["${mod_authors}"],
+  "license": "${mod_license}",
+  "contact": {"homepage": "https://itmecasey.com/wiki/arctools/", "sources": "https://github.com/ItMeCasey/ArcTools"},
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.itmecasey.arctools.fabric.FabricEntry"],
+    "client": ["com.itmecasey.arctools.fabric.FabricClientEntry"]
+  },
+  "mixins": ["arctools.mixins.json"],
+  "depends": {
+    "minecraft": "~${minecraft}",
+    "java": ">=25",
+    "fabric-api": "*",
+    "barelycore": ">=${barelycore}",
+    "arcdriller": ">=${arcdriller}",
+    "arceffects": ">=${arceffects}"
+  },
+  "suggests": {
+    "kitted": ">=${kitted}"
+  }
+}
