@@ -50,5 +50,5 @@ Spend: ElevenLabs sound effects, about 18 credits
 - [x] NeoForge, Forge and Fabric 1.21.1: build and headless self test (w:3)
 - [x] Forge and Fabric 1.20.1: build and headless self test (w:3)
 - [x] CI green on all 17 builds (w:1)
-- [ ] Ported builds looked at in a client: models, dropped icons, fishing line, lantern glow, settings; the 26.4 bobber mixin has never run (w:3)
+- [~] Ported builds looked at in a client: Casey tried NeoForge 26.4 including the fishing rod line; the other builds have not been opened (w:3)
 - [ ] 2026.12.2 released (w:2)
