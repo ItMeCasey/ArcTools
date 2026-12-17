@@ -1,7 +1,7 @@
 # Project Status
 <!-- status-format: 1 -->
 Updated: 2026-12-16
-Summary: Arc Tools 2026.12.1 is released for NeoForge 26.3; 2026.12.2 is ported to all 17 builds with CI green and waits for a client look and a release.
+Summary: Arc Tools 2026.12.2 is released as a beta on all 17 builds; most ports have not been opened in a client, and the wiki CurseForge button waits for moderation.
 Spend: ElevenLabs sound effects, about 18 credits
 
 ## Foundation
@@ -51,4 +51,4 @@ Spend: ElevenLabs sound effects, about 18 credits
 - [x] Forge and Fabric 1.20.1: build and headless self test (w:3)
 - [x] CI green on all 17 builds (w:1)
 - [~] Ported builds looked at in a client: Casey tried NeoForge 26.4 including the fishing rod line; the other builds have not been opened (w:3)
-- [ ] 2026.12.2 released (w:2)
+- [x] 2026.12.2 released as a beta on all 17 builds (w:2)
