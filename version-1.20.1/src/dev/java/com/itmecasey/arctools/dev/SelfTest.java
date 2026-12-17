@@ -58,7 +58,7 @@ public final class SelfTest {
         BarelyCoreEvents.serverStarted(server -> server.overworld().setChunkForced(AT.getX() >> 4, AT.getZ() >> 4, true));
         // a few seconds in, when the forced chunk's entities are loaded
         BarelyCoreEvents.serverTick(server -> {
-            if (++ticks[0] != 100) {
+            if (++ticks[0] != 5) {
                 return;
             }
             failures = 0;
