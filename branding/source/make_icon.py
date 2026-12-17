@@ -195,5 +195,15 @@ def main():
     print("wrote", OUT)
 
 
+def write_svg():
+    """The same logo as an SVG, which carries the 512px render."""
+    import base64
+    data = base64.b64encode((OUT / "icon_512.png").read_bytes()).decode()
+    (OUT / "icon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><image width="512" height="512" '
+                                  f'href="data:image/png;base64,{data}"/></svg>\n', encoding="utf-8", newline="\n")
+
+
 if __name__ == "__main__":
     main()
+    if (OUT / "icon_512.png").exists():
+        write_svg()
