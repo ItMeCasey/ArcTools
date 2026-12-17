@@ -1,36 +1,36 @@
 {
-  "curseforgeProject": null,
-  "mediaPage": null,
+  "curseforgeProject": 1881070,
+  "mediaPage": "https://authors.curseforge.com/#/projects/1881070/media",
   "images": [
     {
       "file": "tools.png",
       "title": "Seven plasma tools",
       "description": "A pickaxe, axe, shovel and hoe, a grappling hook that pulls you to what it catches, a fishing rod with a plasma line and a lantern that lights the area around you.",
-      "uploaded": null
+      "uploaded": "2026-12-16"
     },
     {
       "file": "tools_upgraded.png",
       "title": "Fully upgraded",
       "description": "Every fitted chip adds its own parts to the tool.",
-      "uploaded": null
+      "uploaded": "2026-12-16"
     },
     {
       "file": "digging.png",
       "title": "Pickaxe and shovel, upgraded",
       "description": "Width, Height and Depth mine a whole area at once. The pickaxe can also take a connected ore vein with one block.",
-      "uploaded": null
+      "uploaded": "2026-12-16"
     },
     {
       "file": "field.png",
       "title": "Axe and hoe, upgraded",
       "description": "Timber fells a tree from one log. Harvest picks and replants a field of grown crops in one click.",
-      "uploaded": null
+      "uploaded": "2026-12-16"
     },
     {
       "file": "parts_and_chips.png",
       "title": "Arc Tools parts and chips",
-      "description": "",
-      "uploaded": null
+      "description": "The Arc Tool Head and Haft, and the Timber, Vein, Harvest and Magnet upgrade chips.",
+      "uploaded": "2026-12-16"
     }
   ]
 }
