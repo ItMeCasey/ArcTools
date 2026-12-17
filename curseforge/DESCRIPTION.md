@@ -1,5 +1,7 @@
 ![Arc Tools](https://raw.githubusercontent.com/ItMeCasey/ArcTools/main/branding/banners/banner.png)
 
+[![Discord](https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white)](https://discord.gg/jususC7EXC) [![Wiki](https://img.shields.io/badge/Wiki-Read-2ea44f)](https://itmecasey.com/wiki/arctools/)
+
 **Seven powered tools for Arc Driller: a pickaxe, axe, shovel, hoe, grappling hook, fishing rod and lantern.**
 
 Build them from parts on the Assembly Table, charge them, and fit them with upgrade chips the same way you upgrade the drill.
