@@ -1,7 +1,7 @@
 # Project Status
 <!-- status-format: 1 -->
 Updated: 2026-12-16
-Summary: Arc Tools 2026.12.1 (NeoForge 26.3) is released as a beta and waiting for CurseForge moderation; ports are next.
+Summary: Arc Tools 2026.12.1 (NeoForge 26.3) is released as a beta; Forge and Fabric 26.3 are ported at 2026.12.2 and not released, the other versions are next.
 Spend: ElevenLabs sound effects, about 18 credits
 
 ## Foundation
@@ -44,4 +44,11 @@ Spend: ElevenLabs sound effects, about 18 credits
 - [x] Wiki live (w:1)
 
 ## Ports
-- [ ] 26.4 and the other versions and loaders, after the first release (w:5)
+- [x] Shared 26.3 code in version-26.3, NeoForge 26.3 on it at 2026.12.2 (w:2)
+- [x] Forge 26.3, self test passing, not released (w:2)
+- [x] Fabric 26.3, self test passing, not released (w:2)
+- [ ] 26.4, 26.2 and 26.1.2 on all three loaders (w:5)
+- [ ] 1.21.1 and 1.20.1 on all three loaders (w:5)
+
+## Known bugs
+- [ ] NeoForge: Auto-smelt on the fishing rod does nothing, because ItemFishedEvent's drops are a read-only copy; Forge and Fabric use a mixin and work (w:1)
