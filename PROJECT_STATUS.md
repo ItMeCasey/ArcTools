@@ -1,6 +1,6 @@
 # Project Status
 <!-- status-format: 1 -->
-Updated: 2026-12-16
+Updated: 2026-12-24
 Summary: Arc Tools 2026.12.2 is released as a beta on all 17 builds; most ports have not been opened in a client, and the wiki CurseForge button waits for moderation.
 Spend: ElevenLabs sound effects, about 18 credits
 
@@ -52,3 +52,10 @@ Spend: ElevenLabs sound effects, about 18 credits
 - [x] CI green on all 17 builds (w:1)
 - [~] Ported builds looked at in a client: Casey tried NeoForge 26.4 including the fishing rod line; the other builds have not been opened (w:3)
 - [x] 2026.12.2 released as a beta on all 17 builds (w:2)
+
+## 2026.12.3 checks (11 builds)
+- [x] Startup log and deprecated calls cleaned up (w:2)
+- [x] Code review by an independent reviewer, findings fixed (w:1)
+- [x] Jar check and server start with the log read, on 11 builds (w:1)
+- [ ] Client start and joining a server with the log read, on 11 builds (w:2)
+- [ ] Released as 2026.12.3 (w:1)
