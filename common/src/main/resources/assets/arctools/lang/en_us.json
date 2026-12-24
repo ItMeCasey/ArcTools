@@ -41,5 +41,6 @@
   "subtitles.arctools.vein": "Vein is mined",
   "subtitles.arctools.harvest": "Crops are harvested",
   "subtitles.arctools.lantern_on": "Arc Lantern lights",
-  "subtitles.arctools.lantern_off": "Arc Lantern goes out"
+  "subtitles.arctools.lantern_off": "Arc Lantern goes out",
+  "tag.item.arctools.slots.lantern": "Lantern Slot"
 }
