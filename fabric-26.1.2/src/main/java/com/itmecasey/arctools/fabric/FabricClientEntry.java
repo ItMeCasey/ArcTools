@@ -3,7 +3,7 @@ package com.itmecasey.arctools.fabric;
 import com.itmecasey.arctools.client.ArcBobberRenderer;
 import com.itmecasey.arctools.client.ArcToolsClient;
 import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.world.entity.EntityType;
 
 /** Fabric client entry. */
@@ -12,6 +12,6 @@ public final class FabricClientEntry implements ClientModInitializer {
     public void onInitializeClient() {
         ArcToolsClient.init();
         // core-bypass: Core registers block entity renderers, not entity renderers
-        EntityRendererRegistry.register(EntityType.FISHING_BOBBER, ArcBobberRenderer::new);
+        EntityRenderers.register(EntityType.FISHING_BOBBER, ArcBobberRenderer::new);
     }
 }
