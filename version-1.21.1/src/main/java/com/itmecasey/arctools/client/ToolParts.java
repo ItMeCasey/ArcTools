@@ -139,6 +139,7 @@ final class ToolParts {
         return new Vector3f(values.get(0).getAsFloat(), values.get(1).getAsFloat(), values.get(2).getAsFloat());
     }
 
+    @SuppressWarnings("deprecation") // Forge and NeoForge have their own versions; Fabric does not, and this class is shared
     private record Part(List<BakedQuad> quads, ItemTransforms transforms, TextureAtlasSprite particle) implements BakedModel {
         @Override
         public List<BakedQuad> getQuads(@Nullable BlockState state, @Nullable Direction side, RandomSource random) {
