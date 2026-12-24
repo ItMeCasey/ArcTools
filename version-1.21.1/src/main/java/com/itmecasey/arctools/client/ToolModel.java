@@ -37,6 +37,7 @@ import org.joml.Vector3f;
  * per fitted chip; see {@link #forContext}. The parts are baked by {@link ToolParts}; each loader wraps the seven item models
  * with {@link #wrap}.
  */
+@SuppressWarnings("deprecation") // deprecated by Forge only; shared by all loaders, so it keeps Minecraft's own methods
 public final class ToolModel implements BakedModel {
     /** An item display draws with no display context, which this version's model files cannot give a transform for. */
     private static final ItemTransform HEAD_IN_THE_WORLD = new ItemTransform(new Vector3f(), new Vector3f(),
