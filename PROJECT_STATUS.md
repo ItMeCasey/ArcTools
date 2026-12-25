@@ -1,6 +1,6 @@
 # Project Status
 <!-- status-format: 1 -->
-Updated: 2026-12-24
+Updated: 2026-12-25
 Summary: Arc Tools 2026.12.2 is released as a beta on all 17 builds; most ports have not been opened in a client, and the wiki CurseForge button waits for moderation.
 Spend: ElevenLabs sound effects, about 18 credits
 
@@ -58,4 +58,4 @@ Spend: ElevenLabs sound effects, about 18 credits
 - [x] Code review by an independent reviewer, findings fixed (w:1)
 - [x] Jar check and server start with the log read, on 11 builds (w:1)
 - [x] Client start and joining a server with the log read, on 16 builds (the five Forge builds still log the mixin message of Barely Core and Arc Effects) (w:2)
-- [ ] Released as 2026.12.3 (w:1)
+- [x] Released as 2026.12.3 (w:1)
