@@ -57,5 +57,5 @@ Spend: ElevenLabs sound effects, about 18 credits
 - [x] Startup log and deprecated calls cleaned up (w:2)
 - [x] Code review by an independent reviewer, findings fixed (w:1)
 - [x] Jar check and server start with the log read, on 11 builds (w:1)
-- [ ] Client start and joining a server with the log read, on 11 builds (w:2)
+- [x] Client start and joining a server with the log read, on 16 builds (the five Forge builds still log the mixin message of Barely Core and Arc Effects) (w:2)
 - [ ] Released as 2026.12.3 (w:1)
